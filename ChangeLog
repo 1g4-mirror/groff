@@ -1,3 +1,8 @@
+2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
+
+	* src/devices/grolbp/lbp.cpp: Fix code style nit.  Initialize
+	global variables of `double` type with corresponding literals.
+
 2026-12-06  G. Branden Robinson <g.branden.robinson@gmail.com>
 
 	* src/libs/libdriver/input.cpp: Stop dispatching to the output

@@ -65,8 +65,8 @@ static int user_papersize = -1; // TODO: C++11: enum class
 static int orientation = -1; // TODO: C++11: enum class
 
 // custom paper format
-static double user_paperlength = 0;
-static double user_paperwidth = 0;
+static double user_paperlength = 0.0L;
+static double user_paperwidth = 0.0L;
 
 static int ncopies = 1;
 
