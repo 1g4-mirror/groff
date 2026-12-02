@@ -1,5 +1,14 @@
 2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/devices/grolbp/lbp.cpp (main): Improve error diagnostic.
+	Generalize to complain about the actual command-line option name
+	we're processing instead of hard-coding a literal, which is
+	fragile.  When complaining of an out-of-range option argument,
+	disclose to the user what valid range is, and what the argument
+	was.
+
+2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/devices/grolbp/lbp.cpp (main): Slightly refactor.  Kill
 	off magic number.  Parenthesize formally complex expressions.
 

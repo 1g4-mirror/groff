@@ -764,7 +764,8 @@ int main(int argc, char **argv)
 	  error("expected positive integer argument"
 	        " to '-%1' option, got '%2'", char(c), ptr);
 	else if ((n <= 0) || (n > max_num_of_copies))
-	  error("out of range argument for -c");
+	  error("argument to -%1 option is out of range (0..%2),"
+		" got %3", char(c), max_num_of_copies, optarg);
 	else
 	  ncopies = unsigned(n);
 	break;
