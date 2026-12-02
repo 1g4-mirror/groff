@@ -81,8 +81,8 @@ public:
   void handle_unknown_font_command(const char * /* command */,
 				   const char * /* arg */,
 				   const char * /* fn */,
-				   int /* lineno */);
-  static lbp_font *load_lbp_font(const char * /* s */);
+				   int);
+  static lbp_font *load_lbp_font(const char *);
   char *lbpname;
   char is_scalable;
 private:
@@ -93,24 +93,26 @@ class lbp_printer : public printer {
 public:
   lbp_printer(int, double, double);
   ~lbp_printer();
-  void set_char(glyph * /* g */, font * /* f */,
-		const environment * /* env */, int /* w */,
+  void set_char(glyph *, font *, const environment *, int,
 		const char * /* UNUSED */);
-  void draw(int /* code */, int * /* p */, int /* np */,
-	    const environment * /* env */);
+  void draw(int /* code */,
+	    int * /* p */,
+	    int /* np */,
+	    const environment *);
   void begin_page(int /* UNUSED */);
-  void end_page(int /* page_length */);
-  font *make_font(const char * /* nm */);
+  void end_page(int);
+  font *make_font(const char *);
   void end_of_line();
 private:
-  void set_line_thickness(int /* size */,
-			  const environment * /* env */);
+  void set_line_thickness(int, const environment *);
   void vdmstart();
   void vdmflush(); // the name vdmend was already used in lbp.h
-  void setfillmode(int /* mode */);
-  void polygon(int /* hpos */, int /* vpos */, int /* np */,
-	       int * /* p */);
-  char *font_name(const lbp_font * /* f */, const int /* siz */);
+  void setfillmode(int);
+  void polygon(int /* hpos */,
+	       int /* vpos */,
+	       int /* np */,
+	       int *);
+  char *font_name(const lbp_font *, const int);
 
   int fill_pattern;
   int fill_mode;

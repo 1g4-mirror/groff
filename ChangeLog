@@ -1,5 +1,11 @@
 2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/devices/grolbp/lbp.cpp (class lbp_font)
+	(class libp_printer): Drop names of unambiguous parameters from
+	member function declaration, Stroustrup-style.
+
+2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/devices/grolbp/lbp.cpp: Fix code style nit.  Initialize
 	global variables of `double` type with corresponding literals.
 
