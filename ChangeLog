@@ -1,5 +1,10 @@
 2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/devices/grolbp/lbp.cpp (main): Slightly refactor.  Kill
+	off magic number.  Parenthesize formally complex expressions.
+
+2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/devices/grolbp/lbp.cpp (main): Improve error diagnostics.
 	Generalize to complain about the actual command-line option name
 	we're processing instead of hard-coding a literal, which is

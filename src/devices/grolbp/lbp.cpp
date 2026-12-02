@@ -757,12 +757,13 @@ int main(int argc, char **argv)
       break;
     case 'c':
       {
+	const short max_num_of_copies = 32767;
 	char *ptr;
 	long n = strtol(optarg, &ptr, 10);
 	if (ptr == optarg)
 	  error("expected positive integer argument"
 	        " to '-%1' option, got '%2'", char(c), ptr);
-	else if (n <= 0 || n > 32767)
+	else if ((n <= 0) || (n > max_num_of_copies))
 	  error("out of range argument for -c");
 	else
 	  ncopies = unsigned(n);
@@ -776,7 +777,7 @@ int main(int argc, char **argv)
 	if (ptr == optarg)
 	  error("expected nonnegative integer argument"
 	        " to '-%1' option, got '%2'", char(c), ptr);
-	else if (errno == ERANGE || n < 0 || n > INT_MAX)
+	else if ((errno == ERANGE) || (n < 0) || (n > INT_MAX))
 	  error("out of range argument for -w");
 	else
 	  linewidth_factor = int(n);
