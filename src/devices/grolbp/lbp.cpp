@@ -61,8 +61,8 @@ TODO
 
 extern "C" const char *Version_string;
 
-static int user_papersize = -1;
-static int orientation = -1;
+static int user_papersize = -1; // TODO: C++11: enum class
+static int orientation = -1; // TODO: C++11: enum class
 
 // custom paper format
 static double user_paperlength = 0;
@@ -147,7 +147,7 @@ lbp_font *lbp_font::load_lbp_font(const char *s)
 	  " for LBP font '%2'", sizeof(lbp_font), s);
   }
   f->lbpname = 0 /* nullptr */;
-  f->is_scalable = 1; // Default is that fonts are scalable
+  f->is_scalable = 1; // The 'lbpname' directive can change this.
   if (!f->load()) {
     delete f;
     return 0 /* nullptr */;
@@ -167,7 +167,7 @@ void lbp_font::handle_unknown_font_command(const char *command,
 			       command);
     this->lbpname = new char[strlen(arg) + 1];
     strcpy(this->lbpname, arg);
-    // we recognize bitmapped fonts by the first character of its name
+    // Recognize a bitmapped font by the first character of its name.
     if (arg[0] == 'N')
       this->is_scalable = 0;
     // fprintf(stderr, "Loading font \"%s\" \n", arg);
