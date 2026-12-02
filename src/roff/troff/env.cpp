@@ -1357,9 +1357,10 @@ static symbol P_symbol("P");
 
 // Select font with name or mounting position `s`.
 //
-// TODO: This duplicates logic from node.cpp:read_font_identifier().
-// Refactor.  Need read_font_mounting_position_or_identifier(), storing
-// the resolved mounting position in an argument.
+// TODO: This duplicates logic from
+// node.cpp:read_and_resolve_font_identifier().  Refactor.  Need
+// read_font_mounting_position_or_identifier(), storing the resolved
+// mounting position in an argument.
 void select_font(symbol s)
 {
   bool is_number = true;

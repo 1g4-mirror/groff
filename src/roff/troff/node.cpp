@@ -7144,6 +7144,7 @@ bool is_valid_font(int n)
 // requested name or position, and the position actually resolved.
 //
 // TODO: This duplicates logic from env.cpp:select_font().  Refactor.
+// Implement `resolve_font()` taking an already validated `symbol`?
 static bool read_and_resolve_font_identifier(font_lookup_info *flinfo)
 {
   tok.skip_spaces();
@@ -7211,6 +7212,9 @@ static void select_underline_font_request() // .uf
     skip_line();
     return;
   }
+  // TODO: read_identifier()
+  // is_valid_font_identifier()
+  // resolve_font()
   font_lookup_info flinfo;
   if (!read_and_resolve_font_identifier(&flinfo))
     font_lookup_error(flinfo, "to make it the underline font");
@@ -7232,6 +7236,9 @@ static void define_font_specific_character_request() // .fschar
     skip_line();
     return;
   }
+  // TODO: read_identifier()
+  // is_valid_font_identifier()
+  // resolve_font()
   font_lookup_info flinfo;
   if (!read_and_resolve_font_identifier(&flinfo)) {
     font_lookup_error(flinfo, "to define font-specific fallback"
@@ -7264,6 +7271,9 @@ static void remove_font_specific_character_request() // .rfschar
     skip_line();
     return;
   }
+  // TODO: read_identifier()
+  // is_valid_font_identifier()
+  // resolve_font()
   font_lookup_info flinfo;
   if (!read_and_resolve_font_identifier(&flinfo))
     font_lookup_error(flinfo, "to remove font-specific fallback"
@@ -7314,6 +7324,9 @@ static void read_special_font_identifiers(special_font_list **sp)
   special_font_list **p = sp;
   while (input_has_pending_argument()) {
     font_lookup_info flinfo;
+    // TODO: read_identifier()
+    // is_valid_font_identifier()
+    // resolve_font()
     if (!read_and_resolve_font_identifier(&flinfo))
       font_lookup_error(flinfo, "to mark it as special");
     else {
@@ -7334,6 +7347,9 @@ static void set_font_specific_special_fonts_request() // .fspecial
     skip_line();
     return;
   }
+  // TODO: read_identifier()
+  // is_valid_font_identifier()
+  // resolve_font()
   font_lookup_info flinfo;
   if (!read_and_resolve_font_identifier(&flinfo))
     font_lookup_error(flinfo, "to mark other fonts as special"
@@ -7356,6 +7372,9 @@ static void zoom_font_request() // .fzoom
     skip_line();
     return;
   }
+  // TODO: read_identifier()
+  // is_valid_font_identifier()
+  // resolve_font()
   font_lookup_info flinfo;
   if (!read_and_resolve_font_identifier(&flinfo)) {
     font_lookup_error(flinfo, "to set its zoom factor");
@@ -7527,6 +7546,9 @@ static void embolden_font_request() // .bd
   bool emboldening_may_be_conditional = false;
   if (!csdigit(tok.ch()))
     emboldening_may_be_conditional = true;
+  // TODO: read_identifier()
+  // is_valid_font_identifier()
+  // resolve_font()
   font_lookup_info flinfo;
   if (!read_and_resolve_font_identifier(&flinfo)) {
     font_lookup_error(flinfo, "for emboldening");
@@ -7548,6 +7570,9 @@ static void embolden_font_request() // .bd
     // .bd 2 4 \" embolden font position 2 by 3 (yes, 3) units
     // ...otherwise...
     if (emboldening_may_be_conditional && !(csdigit(tok.ch()))) {
+      // TODO: read_identifier()
+      // is_valid_font_identifier()
+      // resolve_font()
       font_lookup_info flinfo2;
       if (!read_and_resolve_font_identifier(&flinfo2)) {
 	font_lookup_error(flinfo2, "for conditional emboldening");
@@ -7646,6 +7671,9 @@ static void configure_track_kerning_request() // .tkf
     skip_line();
     return;
   }
+  // TODO: read_identifier()
+  // is_valid_font_identifier()
+  // resolve_font()
   font_lookup_info flinfo;
   if (!read_and_resolve_font_identifier(&flinfo))
     font_lookup_error(flinfo, "to configure track kerning");
@@ -7679,6 +7707,9 @@ static void constantly_space_font_request() // .cs
     skip_line();
     return;
   }
+  // TODO: read_identifier()
+  // is_valid_font_identifier()
+  // resolve_font()
   font_lookup_info flinfo;
   if (!read_and_resolve_font_identifier(&flinfo))
     font_lookup_error(flinfo, "to configure constant spacing");
@@ -7712,6 +7743,9 @@ static void print_font_properties_request() // .pft
   font_lookup_info finfo;
   int mp, ump;
   do {
+    // TODO: read_identifier()
+    // is_valid_font_identifier()
+    // resolve_font()
     if (!read_and_resolve_font_identifier(&finfo)) {
       skip_rest_of_argument();
       continue;
