@@ -434,6 +434,7 @@ extern environment *curenv;
 extern void pop_env();
 extern void push_env(int);
 
+extern bool is_valid_font_identifier(symbol);
 extern void select_font(symbol);
 extern void init_environments();
 

@@ -1,5 +1,20 @@
 2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	[troff]: The new `pft` request wasn't complaining about font
+	identifiers `DESC`, `.`, `..` as `.ft` and `\f` do.  Give font
+	identifier validation its own function and use it.
+
+	* src/roff/troff/env.h: Declare new function
+	`is_valid_font_identifier()`.
+	* src/roff/troff/env.cpp (is_valid_font_identifier): New
+	function returns `bool`, emitting error diagnostic on the
+	failure path.
+	* src/roff/troff/env.cpp (select_font):
+	* src/roff/troff/node.cpp (print_font_properties_request): Use
+	the new function.
+
+2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/include/env.h: Fix code style nit.  Declare functions
 	requiring external linkage with `extern`, as is the practice for
 	most "public" functions in groff's header files.

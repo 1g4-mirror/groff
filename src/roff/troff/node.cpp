@@ -7187,7 +7187,7 @@ static bool read_and_resolve_font_identifier(font_lookup_info *flinfo)
       return false;
     }
   }
-  else {
+  else if (is_valid_font_identifier(s)) {
     flinfo->requested_name = const_cast<char *>(s.contents());
     mp = mounting_position_of_font(s);
     if (mp < 0) {
@@ -7719,8 +7719,11 @@ static void print_font_properties_request() // .pft
     errprint("font");
     mp = finfo.position;
     ump = finfo.unresolved_position;
-    if (finfo.requested_name != 0 /* nullptr */)
-      errprint(" %1", finfo.requested_name);
+    if (finfo.requested_name != 0 /* nullptr */) {
+      symbol name = symbol(finfo.requested_name);
+      if (is_valid_font_identifier(name))
+	errprint(" %1", name.contents());
+    }
     else
       errprint(" mounting position %1", ump);
     if (mp != ump)

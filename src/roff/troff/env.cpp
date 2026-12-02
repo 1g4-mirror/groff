@@ -1344,6 +1344,15 @@ static void select_stroke_color_request() // .gcolor
   skip_line();
 }
 
+bool is_valid_font_identifier(symbol s)
+{
+  if ((s == "DESC") || (s == ".") || (s == "..")) {
+    error("'%1' is not a valid font name", s.contents());
+    return false;
+  }
+  return true;
+}
+
 static symbol P_symbol("P");
 
 // Select font with name or mounting position `s`.
@@ -1382,12 +1391,9 @@ void select_font(symbol s)
     else
       (void) curenv->select_font(int(val));
   }
-  else {
-    if ((s == "DESC") || (s == ".") || (s == ".."))
-      error("'%1' is not a valid font name", s.contents());
-    else if (!curenv->select_font(s))
+  else if (is_valid_font_identifier(s))
+    if (!curenv->select_font(s))
       warning(WARN_FONT, "cannot select font '%1'", s.contents());
-  }
 }
 
 static void select_font_request() // .ft
