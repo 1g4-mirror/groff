@@ -1,5 +1,11 @@
 2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/devices/grolbp/lbp.cpp (lbp_font::load_lbp_font): Slightly
+	refactor.  Nullify invalidated pointer.  Eliminate early return
+	accordingly.
+
+2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/devices/grolbp/lbp.cpp (class lbp_font): Boolify.  Demote
 	member variable `is_scalable` from `int` to `bool`.
 	(lbp_font::load_lbp_font)

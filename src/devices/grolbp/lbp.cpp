@@ -152,7 +152,7 @@ lbp_font *lbp_font::load_lbp_font(const char *s)
   f->is_scalable = true; // The 'lbpname' directive can change this.
   if (!f->load()) {
     delete f;
-    return 0 /* nullptr */;
+    f = 0 /* nullptr */;
   }
   return f;
 }
