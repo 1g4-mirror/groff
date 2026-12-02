@@ -666,7 +666,8 @@ static void handle_unknown_desc_command(const char *command,
       return;
     if (0 /* nullptr */ == arg)
       error_with_file_and_line(fn, lineno,
-			       "'orientation' command requires an argument");
+			       "'%1' directive requires an argument",
+			       command);
     else {
       if (strcasecmp(arg, "portrait") == 0)
 	orientation = 0;
@@ -675,7 +676,8 @@ static void handle_unknown_desc_command(const char *command,
 	  orientation = 1;
 	else
 	  error_with_file_and_line(fn, lineno,
-				   "invalid argument to 'orientation' command");
+				   "argument '%1' to '%2' directive"
+				   " is invalid", arg, command);
       }
     }
   }

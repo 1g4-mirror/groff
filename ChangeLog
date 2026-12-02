@@ -1,5 +1,16 @@
 2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/devices/grolbp/lbp.cpp (handle_unknown_desc_command):
+	Improve error diagnostics.  Generalize to complain about the
+	actual description file directive we're processing instead of
+	hard-coding a literal, which is fragile.  Reform terminology:
+	refer to to directives as such, not as "commands".  When
+	complaining of an invalid directive argument, disclose to the
+	user what that argument was.  Put explicit verbs into error
+	diagnostic messages.
+
+2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/devices/grolbp/lbp.cpp (lbp_printer::font_name)
 	(lbp_printer::polygon)
 	(lbp_printer::draw)
