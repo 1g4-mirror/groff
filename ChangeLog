@@ -1,5 +1,20 @@
 2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/devices/grolbp/lbp.cpp (lbp_printer::font_name)
+	(lbp_printer::polygon)
+	(lbp_printer::draw)
+	(handle_unknown_desc_command): Add assert(3)ions that
+	pointer-typed function arguments are not null.  If they are,
+	return early on `NDEBUG` builds.
+	(lbp_printer::font_name)
+	(lbp_printer::polygon): Add assert(3)ions that integer-valued
+	function arguments are not grossly invalid.  If they are, return
+	early on `NDEBUG` builds.
+	(lbp_printer::polygon): Return early if there are fewer than two
+	vertices in a polygon drawing command.
+
+2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/devices/grolbp/lbp.cpp
 	(lbp_font::handle_unknown_font_command): Fix code style nit.
 	Arrange equality comparisons to avoid inadvertent assignment to

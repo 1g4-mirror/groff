@@ -282,6 +282,10 @@ void lbp_printer::end_of_line()
 
 char *lbp_printer::font_name(const lbp_font *f, const int siz)
 {
+  assert(f != 0 /* nullptr */);
+  assert(siz > 0);
+  if ((0 /* nullptr */ == f) || (siz <= 0)) // NDEBUG
+    return 0 /* nullptr */;
   static char bfont_name[255];	// The resulting font name
   char type,	// Italic, Roman, Bold
        ori,	// Normal or Rotated
@@ -447,6 +451,15 @@ inline void lbp_printer::setfillmode(int mode)
 
 inline void lbp_printer::polygon(int hpos, int vpos, int np, int *p)
 {
+  assert(p != 0 /* nullptr */);
+  assert(np > 0);
+  if ((0 /* nullptr */ == p) || (np <= 0)) // NDEBUG
+    return;
+  // `libdriver` is too general to understand this constraint.
+  if (np < 3) {
+    error("polygon drawing command requires at least two vertices");
+    return;
+  }
   int *points, i;
   points = new int[np + 2];
   points[0] = hpos;
@@ -461,9 +474,12 @@ inline void lbp_printer::polygon(int hpos, int vpos, int np, int *p)
 
 void lbp_printer::draw(int code, int *p, int np, const environment *env)
 {
+  assert(p != 0 /* nullptr */);
+  assert(env != 0 /* nullptr */);
+  if ((0 /* nullptr */ == p) || (0 /* nullptr */ == env)) // NDEBUG
+    return;
   if ((req_linethickness < 0 ) && (env->size != cur_size))
 		set_line_thickness(req_linethickness,env);
-
   switch (code) {
   case 't':
     if (np == 0)
@@ -631,9 +647,18 @@ static int set_papersize(const char *paperformat)
   return 82; // XXX: magic number
 }
 
-static void handle_unknown_desc_command(const char *command, const char *arg,
-					const char *fn, int lineno)
+static void handle_unknown_desc_command(const char *command,
+					const char *arg,
+					const char *fn,
+					int lineno)
 {
+  assert(command != 0 /* nullptr */);
+  assert(arg != 0 /* nullptr */);
+  assert(fn != 0 /* nullptr */);
+  if ((0 /* nullptr */ == command)
+      || (0 /* nullptr */ == arg)
+      || (0 /* nullptr */ == fn)) // NDEBUG
+    return;
   // orientation command
   if (strcasecmp(command, "orientation") == 0) {
     // We give priority to command-line options
