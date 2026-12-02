@@ -163,7 +163,7 @@ void lbp_font::handle_unknown_font_command(const char *command,
 					   const char *fn, int lineno)
 {
   if (strcmp(command, "lbpname") == 0) {
-    if (arg == 0)
+    if (0 /* nullptr */ == arg)
       fatal_with_file_and_line(fn, lineno,
 			       "'%1' command requires an argument",
 			       command);
@@ -639,7 +639,7 @@ static void handle_unknown_desc_command(const char *command, const char *arg,
     // We give priority to command-line options
     if (orientation > 0)
       return;
-    if (arg == 0)
+    if (0 /* nullptr */ == arg)
       error_with_file_and_line(fn, lineno,
 			       "'orientation' command requires an argument");
     else {

@@ -1,5 +1,12 @@
 2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/devices/grolbp/lbp.cpp
+	(lbp_font::handle_unknown_font_command): Fix code style nit.
+	Arrange equality comparisons to avoid inadvertent assignment to
+	lvalue.
+
+2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/devices/grolbp/lbp.cpp (lbp_font::load_lbp_font): Slightly
 	refactor.  Nullify invalidated pointer.  Eliminate early return
 	accordingly.
