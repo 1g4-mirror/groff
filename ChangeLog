@@ -1,3 +1,9 @@
+2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
+
+	* src/include/env.h: Fix code style nit.  Declare functions
+	requiring external linkage with `extern`, as is the practice for
+	most "public" functions in groff's header files.
+
 2026-12-01  G. Branden Robinson <g.branden.robinson@gmail.com>
 
 	* src/roff/troff/env.cpp (print_environment_request): Drop colon
