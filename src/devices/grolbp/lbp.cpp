@@ -779,7 +779,8 @@ int main(int argc, char **argv)
 	  error("expected nonnegative integer argument"
 	        " to '-%1' option, got '%2'", char(c), ptr);
 	else if ((errno == ERANGE) || (n < 0) || (n > INT_MAX))
-	  error("out of range argument for -w");
+	  error("argument to -%1 option is out of range (0..%2),"
+		" got %3", char(c), INT_MAX, optarg);
 	else
 	  linewidth_factor = int(n);
 	break;
