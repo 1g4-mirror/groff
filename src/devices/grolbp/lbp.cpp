@@ -760,7 +760,8 @@ int main(int argc, char **argv)
 	char *ptr;
 	long n = strtol(optarg, &ptr, 10);
 	if (ptr == optarg)
-	  error("argument for -c must be a positive integer");
+	  error("expected positive integer argument"
+	        " to '-%1' option, got '%2'", char(c), ptr);
 	else if (n <= 0 || n > 32767)
 	  error("out of range argument for -c");
 	else
@@ -773,7 +774,8 @@ int main(int argc, char **argv)
 	errno = 0;
 	long n = strtol(optarg, &ptr, 10);
 	if (ptr == optarg)
-	  error("argument for -w must be a non-negative integer");
+	  error("expected nonnegative integer argument"
+	        " to '-%1' option, got '%2'", char(c), ptr);
 	else if (errno == ERANGE || n < 0 || n > INT_MAX)
 	  error("out of range argument for -w");
 	else
