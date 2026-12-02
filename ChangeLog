@@ -1,5 +1,15 @@
 2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/devices/grolbp/lbp.cpp (class lbp_font): Boolify.  Demote
+	member variable `is_scalable` from `int` to `bool`.
+	(lbp_font::load_lbp_font)
+	(lbp_font::handle_unknown_font_command): Assign to it using
+	Boolean, not integer, literals.
+
+	Continues the long process of fixing Savannah #66672.
+
+2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/devices/grolbp/lbp.cpp (class lbp_font)
 	(class libp_printer): Drop names of unambiguous parameters from
 	member function declaration, Stroustrup-style.

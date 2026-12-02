@@ -84,7 +84,7 @@ public:
 				   int);
   static lbp_font *load_lbp_font(const char *);
   char *lbpname;
-  char is_scalable;
+  bool is_scalable;
 private:
   lbp_font(const char *);
 };
@@ -149,7 +149,7 @@ lbp_font *lbp_font::load_lbp_font(const char *s)
 	  " for LBP font '%2'", sizeof(lbp_font), s);
   }
   f->lbpname = 0 /* nullptr */;
-  f->is_scalable = 1; // The 'lbpname' directive can change this.
+  f->is_scalable = true; // The 'lbpname' directive can change this.
   if (!f->load()) {
     delete f;
     return 0 /* nullptr */;
@@ -171,7 +171,7 @@ void lbp_font::handle_unknown_font_command(const char *command,
     strcpy(this->lbpname, arg);
     // Recognize a bitmapped font by the first character of its name.
     if (arg[0] == 'N')
-      this->is_scalable = 0;
+      this->is_scalable = false;
     // fprintf(stderr, "Loading font \"%s\" \n", arg);
   }
   // fprintf(stderr, "Loading font  %s \"%s\" in %s at %d\n",
