@@ -534,7 +534,8 @@ int main(int argc, char **argv)
     // we save the original path in GROFF_PATH__ and put it into the
     // environment -- troff will pick it up later.
     char *path = getenv("PATH");
-    xsetenv("GROFF_PATH__", path, 1 /* overwrite */);
+    if (path != 0 /* nullptr */)
+      xsetenv("GROFF_PATH__", path, 1 /* overwrite */);
     char *binpath = getenv("GROFF_BIN_PATH");
     string newpath;
     if ((binpath != 0 /* nullptr */ && (*binpath != '\0')))

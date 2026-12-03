@@ -81,6 +81,8 @@ char *searchpath(const char *name, const char *pathp)
   char *path;
   if (!name || !*name)
     return 0;
+  if (!pathp)
+    return 0;
 #if DEBUG
   fprintf(stderr, "searchpath: pathp: '%s'\n", pathp);
   fprintf(stderr, "searchpath: trying '%s'\n", name);
@@ -220,6 +222,8 @@ char *relocatep(const char *path)
 #endif
   if (!curr_prefix)
     set_current_prefix();
+  if (!curr_prefix)
+    return strsave(path);
   if (strncmp(INSTALLPATH, path, INSTALLPATHLEN))
     return strsave(path);
   char *relative_path = (char *)path + INSTALLPATHLEN;
