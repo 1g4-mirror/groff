@@ -292,7 +292,10 @@ char *lbp_printer::font_name(const lbp_font *f, const int siz)
 {
   assert(f != 0 /* nullptr */);
   assert(siz > 0);
-  if ((0 /* nullptr */ == f) || (siz <= 0)) // NDEBUG
+  assert(f->lbpname != 0 /* nullptr */); // load_font() ensures this.
+  if ((0 /* nullptr */ == f)
+      || (siz <= 0)
+      || (0 /* nullptr */ == f->lbpname)) // NDEBUG
     return 0 /* nullptr */;
   static char bfont_name[255];	// The resulting font name
   char style,	// Italic, Roman, Bold

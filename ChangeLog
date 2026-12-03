@@ -1,5 +1,12 @@
 2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/devices/grolbp/lbp.cpp (lbp_printer::font_name): Add
+	assert(3)ion that the `lbpname` member variable of the `f` font
+	description is not a null pointer.  If it is, return early on
+	`NDEBUG` builds.
+
+2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/devices/grolbp/lbp.cpp
 	(lbp_font::handle_unknown_font_command): Validate font
 	description file more.  An `lbpname` directive's argument must
