@@ -1,5 +1,12 @@
 2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/devices/grolbp/lbp.cpp (lbp_printer::font_name): Refactor.
+	Use meaningful temporary variable names to store values of
+	repeated computations.  Migrate from strncpy(3) to memcpy(3)
+	when writing "partial" strings (in other words, non-C strings).
+
+2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/devices/grolbp/lbp.cpp (lbp_printer::font_name): Fix
 	1-byte heap overwrite.  Make room for the null terminator of the
 	C string we write.

@@ -310,10 +310,16 @@ char *lbp_printer::font_name(const lbp_font *f, const int siz)
     ori = 'R';
   else			// Portrait
     ori = 'N';
-  style = f->lbpname[strlen(f->lbpname) - 1];
-  nam = new char[strlen(f->lbpname) - 2 + 1 /* '\0' */];
-  strncpy(nam, &(f->lbpname[1]), strlen(f->lbpname) - 2);
-  nam[strlen(f->lbpname) - 2] = '\0';
+  char *lbpname = f->lbpname;
+  size_t lbpnamelen = strlen(lbpname);
+  style = lbpname[lbpnamelen - 1];
+  size_t namlen = lbpnamelen - 2; // without `style` and `ori`
+  size_t namsz = namlen + 1 /* '\0' */;
+  // C++03: new char[namsz]();
+  nam = new char[namsz];
+  (void) memset(nam, 0, namsz);
+  (void) memcpy(nam, lbpname + 1, namlen);
+  nam[namlen] = '\0';
   // fprintf(stderr, "Bitmap font '%s' %d %c %c \n", nam, siz, style, ori);
   /* Since these fonts are available only at certain sizes,
      10 and 17 cpi for courier,  12 and 17 cpi for elite,
