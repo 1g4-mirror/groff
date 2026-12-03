@@ -287,7 +287,7 @@ char *lbp_printer::font_name(const lbp_font *f, const int siz)
   if ((0 /* nullptr */ == f) || (siz <= 0)) // NDEBUG
     return 0 /* nullptr */;
   static char bfont_name[255];	// The resulting font name
-  char type,	// Italic, Roman, Bold
+  char style,	// Italic, Roman, Bold
        ori,	// Normal or Rotated
        *nam;	// The font name without other data.
   int cpi;	// The font size in characters per inch
@@ -299,11 +299,11 @@ char *lbp_printer::font_name(const lbp_font *f, const int siz)
     ori = 'R';
   else			// Portrait
     ori = 'N';
-  type = f->lbpname[strlen(f->lbpname) - 1];
+  style = f->lbpname[strlen(f->lbpname) - 1];
   nam = new char[strlen(f->lbpname) - 2];
   strncpy(nam, &(f->lbpname[1]), strlen(f->lbpname) - 2);
   nam[strlen(f->lbpname) - 2] = 0x00;
-  // fprintf(stderr, "Bitmap font '%s' %d %c %c \n", nam, siz, type, ori);
+  // fprintf(stderr, "Bitmap font '%s' %d %c %c \n", nam, siz, style, ori);
   /* Since these fonts are available only at certain sizes,
      10 and 17 cpi for courier,  12 and 17 cpi for elite,
      we adjust the resulting size. */
@@ -321,10 +321,10 @@ char *lbp_printer::font_name(const lbp_font *f, const int siz)
     else cpi = 17;
   }
   // Now that we have all the data, let's generate the font name.
-  if ((type != 'B') && (type != 'I')) // Roman font
+  if ((style != 'B') && (style != 'I')) // Roman font
     sprintf(bfont_name, "%c%s%d", ori, nam, cpi);
   else
-    sprintf(bfont_name, "%c%s%d%c", ori, nam, cpi, type);
+    sprintf(bfont_name, "%c%s%d%c", ori, nam, cpi, style);
   return bfont_name;
 }
 
