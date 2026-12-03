@@ -154,6 +154,8 @@ lbp_font *lbp_font::load_lbp_font(const char *s)
     delete f;
     f = 0 /* nullptr */;
   }
+  if ((f != 0 /* nullptr */) && (0 /* nullptr */ == f->lbpname))
+    fatal("font description file '%1' lacks an 'lbpname' directive", s);
   return f;
 }
 

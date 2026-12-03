@@ -1,5 +1,12 @@
 2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/devices/grolbp/lbp.cpp (lbp_font::load_lbp_font): Validate
+	font description file more.  Throw fatal error if a font
+	description file lacks an `lbpname` directive, which is
+	mandatory for LBP device fonts.
+
+2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/devices/grolbp/lbp.cpp (lbp_font::load_lbp_font): Fix code
 	style nit.  We don't need to name an argument we don't
 	dereference.
