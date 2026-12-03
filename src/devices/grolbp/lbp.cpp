@@ -144,7 +144,7 @@ lbp_font *lbp_font::load_lbp_font(const char *s)
   try {
     f = new lbp_font(s);
   }
-  catch (const std::bad_alloc &e) {
+  catch (const std::bad_alloc &) {
     fatal("cannot allocate %1 bytes for storage of font description"
 	  " for LBP font '%2'", sizeof(lbp_font), s);
   }

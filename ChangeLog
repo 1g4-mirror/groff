@@ -1,5 +1,11 @@
 2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/devices/grolbp/lbp.cpp (lbp_font::load_lbp_font): Fix code
+	style nit.  We don't need to name an argument we don't
+	dereference.
+
+2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/devices/grolbp/lbp.cpp (lbp_printer::font_name): Trivially
 	refactor.  Rename local variable `type` to `style` to reflect
 	terminology used in groff documentation.
