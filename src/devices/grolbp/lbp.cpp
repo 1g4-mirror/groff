@@ -297,7 +297,7 @@ char *lbp_printer::font_name(const lbp_font *f, const int siz)
       || (siz <= 0)
       || (0 /* nullptr */ == f->lbpname)) // NDEBUG
     return 0 /* nullptr */;
-  static char bfont_name[255];	// The resulting font name
+  static char bfont_name[255];	// XXX: arbitrarily-sized buffer
   char style,	// Italic, Roman, Bold
        ori,	// Normal or Rotated
        *nam;	// The font name without other data.
