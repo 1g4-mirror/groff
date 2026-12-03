@@ -305,7 +305,7 @@ char *lbp_printer::font_name(const lbp_font *f, const int siz)
 		// (bitmapped fonts are monospaced).
   /* Bitmap font selection is ugly in this printer, so don't expect
      this function to be elegant. */
-  bfont_name[0] = 0x00;
+  bfont_name[0] = '\0';
   if (orientation)	// Landscape
     ori = 'R';
   else			// Portrait
@@ -313,7 +313,7 @@ char *lbp_printer::font_name(const lbp_font *f, const int siz)
   style = f->lbpname[strlen(f->lbpname) - 1];
   nam = new char[strlen(f->lbpname) - 2];
   strncpy(nam, &(f->lbpname[1]), strlen(f->lbpname) - 2);
-  nam[strlen(f->lbpname) - 2] = 0x00;
+  nam[strlen(f->lbpname) - 2] = '\0';
   // fprintf(stderr, "Bitmap font '%s' %d %c %c \n", nam, siz, style, ori);
   /* Since these fonts are available only at certain sizes,
      10 and 17 cpi for courier,  12 and 17 cpi for elite,
