@@ -1,5 +1,14 @@
 2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/devices/grolbp/lbp.cpp
+	(lbp_font::handle_unknown_font_command): Validate font
+	description file more.  An `lbpname` directive's argument must
+	be at least 3 characters long, because it's actually a complex
+	object with single-byte encoded information prefixed and
+	suffixed--not necessarily a good data design.
+
+2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/devices/grolbp/lbp.cpp (lbp_font::load_lbp_font): Validate
 	font description file more.  Throw fatal error if a font
 	description file lacks an `lbpname` directive, which is

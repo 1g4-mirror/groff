@@ -169,6 +169,12 @@ void lbp_font::handle_unknown_font_command(const char *command,
       fatal_with_file_and_line(fn, lineno,
 			       "'%1' command requires an argument",
 			       command);
+    const size_t namelen_min = 3;
+    size_t namelen = strlen(arg);
+    if (namelen < namelen_min)
+      fatal_with_file_and_line(fn, lineno, "argument to '%1' directive"
+			       " must be at least %2 characters long;"
+			       " got '%3'", command, namelen_min, arg);
     this->lbpname = new char[strlen(arg) + 1];
     strcpy(this->lbpname, arg);
     // Recognize a bitmapped font by the first character of its name.
