@@ -1,5 +1,11 @@
 2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/devices/grolbp/lbp.cpp (lbp_printer::font_name): Fix
+	1-byte heap overwrite.  Make room for the null terminator of the
+	C string we write.
+
+2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/devices/grolbp/lbp.cpp (lbp_printer::font_name): Fix code
 	style nit.  Assign elements of `char` arrays with `char`
 	literals.

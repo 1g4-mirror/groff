@@ -311,7 +311,7 @@ char *lbp_printer::font_name(const lbp_font *f, const int siz)
   else			// Portrait
     ori = 'N';
   style = f->lbpname[strlen(f->lbpname) - 1];
-  nam = new char[strlen(f->lbpname) - 2];
+  nam = new char[strlen(f->lbpname) - 2 + 1 /* '\0' */];
   strncpy(nam, &(f->lbpname[1]), strlen(f->lbpname) - 2);
   nam[strlen(f->lbpname) - 2] = '\0';
   // fprintf(stderr, "Bitmap font '%s' %d %c %c \n", nam, siz, style, ori);
