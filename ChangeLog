@@ -1,5 +1,16 @@
 2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/devices/grolbp/lbp.cpp
+	(lbp_font::handle_unknown_font_command)
+	(lbp_printer::font_name)
+	(lbp_printer::polygon)
+	(make_printer): Refactor.  Use ISO C++98 exceptions to handle
+	heap storage allocation failure, catching `std::bad_alloc`.
+
+	Continues the long process of fixing Savannah #68192.
+
+2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/devices/grolbp/lbp.cpp (lbp_printer::font_name): Refactor.
 	Use meaningful temporary variable names to store values of
 	repeated computations.  Migrate from strncpy(3) to memcpy(3)

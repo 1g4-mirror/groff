@@ -175,7 +175,14 @@ void lbp_font::handle_unknown_font_command(const char *command,
       fatal_with_file_and_line(fn, lineno, "argument to '%1' directive"
 			       " must be at least %2 characters long;"
 			       " got '%3'", command, namelen_min, arg);
-    this->lbpname = new char[strlen(arg) + 1];
+    size_t namesz = namelen + 1 /* '\0' */;
+    try {
+      this->lbpname = new char[namesz];
+    }
+    catch (const std::bad_alloc &) {
+      fatal("cannot allocate %1 bytes for storage of LBP font name"
+	    " '%2'", namesz, arg);
+    }
     strcpy(this->lbpname, arg);
     // Recognize a bitmapped font by the first character of its name.
     if (arg[0] == 'N')
@@ -315,9 +322,23 @@ char *lbp_printer::font_name(const lbp_font *f, const int siz)
   style = lbpname[lbpnamelen - 1];
   size_t namlen = lbpnamelen - 2; // without `style` and `ori`
   size_t namsz = namlen + 1 /* '\0' */;
-  // C++03: new char[namsz]();
-  nam = new char[namsz];
-  (void) memset(nam, 0, namsz);
+  try {
+    // C++03: new char[namsz]();
+    nam = new char[namsz];
+    (void) memset(nam, 0, namsz);
+  }
+  catch (const std::bad_alloc &) {
+    // XXX: This message is a little misleading; the reported name is
+    // always going to be longer than the amount of storage we want to
+    // allocate, because we chop off its first and last `char`s and thus
+    // don't require storage for them.  But we should only ever hit this
+    // exception upon encountering a hostile/corrupt font description
+    // file, or extreme memory starvation.  No practical font name is
+    // going to be larger than a single unit of allocation.  Port groff
+    // to the Burroughs B5000 to prove me wrong. --GBR
+    fatal("cannot allocate %1 bytes for storage of LBP font name '%2'",
+	  namsz, lbpname);
+  }
   (void) memcpy(nam, lbpname + 1, namlen);
   nam[namlen] = '\0';
   // fprintf(stderr, "Bitmap font '%s' %d %c %c \n", nam, siz, style, ori);
@@ -478,7 +499,14 @@ inline void lbp_printer::polygon(int hpos, int vpos, int np, int *p)
     return;
   }
   int *points, i;
-  points = new int[np + 2];
+  size_t pointslen = static_cast<size_t>(np) + 2;
+  try {
+    points = new int[pointslen];
+  }
+  catch (const std::bad_alloc &) {
+    fatal("cannot allocate %1 bytes for storage of polygon point list",
+	  pointslen * sizeof(int));
+  }
   points[0] = hpos;
   points[1] = vpos;
   // fprintf(stderr, "Polygon (%d,%d) ", points[0], points[1]);
@@ -637,7 +665,17 @@ font *lbp_printer::make_font(const char *nm)
 
 printer *make_printer()
 {
-  return new lbp_printer(user_papersize, user_paperwidth, user_paperlength);
+  lbp_printer *ptr;
+  size_t sz = sizeof(lbp_printer);
+  try {
+    ptr = new lbp_printer(user_papersize, user_paperwidth,
+			  user_paperlength);
+  }
+  catch (const std::bad_alloc &) {
+    fatal("cannot allocate %1 bytes for storage"
+	  " of LBP device description", sz);
+  }
+  return ptr;
 }
 
 static struct lbp_paper_size {
