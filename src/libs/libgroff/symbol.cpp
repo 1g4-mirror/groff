@@ -1,5 +1,5 @@
 /* Copyright 1989-1991 Free Software Foundation, Inc.
-                  2025 G. Branden Robinson
+             2025-2026 G. Branden Robinson
 
 Written by James Clark (jjc@jclark.com)
 
