@@ -1,5 +1,11 @@
 2026-12-06  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/devices/grolbp/lbp.cpp (lbp_printer::polygon): Throw error
+	diagnostic and return early if polygon drawing command specifies
+	more vertices than we can allocate memory to store.
+
+2026-12-06  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/devices/grolbp/lbp.cpp (lbp_printer::polygon): Trivially
 	refactor.  Rename local variable `pointslen` to `npoints`.
 

@@ -499,6 +499,10 @@ inline void lbp_printer::polygon(int hpos, int vpos, int np, int *p)
     error("polygon drawing command requires at least two vertices");
     return;
   }
+  if (np > (INT_MAX - 2)) {
+    error("too many vertices (coordinate pairs) in polygon");
+    return;
+  }
   int *points, i;
   size_t npoints = static_cast<size_t>(np) + 2;
   try {
