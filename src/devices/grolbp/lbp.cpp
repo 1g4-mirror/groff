@@ -572,7 +572,7 @@ void lbp_printer::draw(int code, int *p, int np, const environment *env)
     setfillmode(fill_pattern);
     polygon(env->hpos, env->vpos, np, p);
     break;
-  case 'p':	// Empty Polygon
+  case 'p':	// Stroked Polygon
     if (!vdminited())
       vdmstart();
     setfillmode(0);
@@ -586,7 +586,7 @@ void lbp_printer::draw(int code, int *p, int np, const environment *env)
     setfillmode(fill_pattern);
     vdmcircle(env->hpos + (p[0]/2), env->vpos, p[0]/2);
     break;
-  case 'c':	// Empty Circle
+  case 'c':	// Stroked Circle
     if (!vdminited())
       vdmstart();
     setfillmode(0);
@@ -598,7 +598,7 @@ void lbp_printer::draw(int code, int *p, int np, const environment *env)
     setfillmode(fill_pattern);
     vdmellipse(env->hpos + (p[0]/2), env->vpos, p[0]/2, p[1]/2, 0);
     break;
-  case 'e':	 // Empty Ellipse
+  case 'e':	 // Stroked Ellipse
     if (!vdminited())
       vdmstart();
     setfillmode(0);
