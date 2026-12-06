@@ -647,7 +647,8 @@ printer *make_printer()
 static void usage(FILE *stream)
 {
   fprintf(stream,
-"usage: %s [-l] [-c n] [-d [n]] [-F dir] [-p paper-format] [-w n]"
+"usage: %s [-l] [-c num-copies] [-d [duplex-mode]] [-F font-directory]"
+" [-p paper-format] [-w line-width]"
 " [file ...]\n"
 "usage: %s {-v | --version}\n"
 "usage: %s --help\n",

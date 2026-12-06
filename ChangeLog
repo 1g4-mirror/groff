@@ -1,5 +1,10 @@
 2026-12-06  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/devices/grolj4/lj4.cpp (usage): Align synopsis with that
+	in the man page.
+
+2026-12-06  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/devices/grolj4/lj4.cpp: Trivially refactor.  Relocate
 	code, obviating forward declaration.
 
