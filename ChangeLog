@@ -1,3 +1,13 @@
+2026-12-06  G. Branden Robinson <g.branden.robinson@gmail.com>
+
+	* src/libs/libgroff/symbol.cpp (symbol::is_valid_to_troff): Fix
+	several problems.  A `symbol` object's member variable `s` (a C
+	string) can be a null pointer or empty.  Check for these cases
+	and return `false` if they hold.  De-pessimize: scan the string
+	only once instead of twice.  Avoid char-signedness integer
+	comparison headaches by using `csgraph()` to check for graphical
+	{printable non-space} character codes.
+
 2026-12-07  G. Branden Robinson <g.branden.robinson@gmail.com>
 
 	* src/roff/troff/input.cpp

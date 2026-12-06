@@ -171,16 +171,16 @@ symbol catenate(symbol s1, symbol s2)
   return res;
 }
 
+// In a GNU troff identifier, spaces and C0, C1 controls are invalid.
+// DEL and Latin-1 characters are not.
 bool symbol::is_valid_to_troff() const
 {
   bool is_valid = true;
-  size_t len = strlen(s);
-  if (0 == len)
+  if ((0 /* nullptr */ == s) || ('\0' == *s))
     return false;
-  for (size_t i = 0; i < len; i++) {
+  for (size_t i = 0; s[i] != '\0'; i++) {
     char c = s[i];
-    // Spaces and C0, C1 controls are invalid.  DEL and Latin-1 are not.
-    if ((c <= 32) || ((c > 127) && (c < 160))) {
+    if (!csgraph(c) && (c != 127 /* DEL */)) {
       is_valid = false;
       break;
     }
