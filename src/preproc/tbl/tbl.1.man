@@ -415,10 +415,11 @@ The format specification is a series of column
 Each descriptor encodes a
 .I classifier
 followed by zero or more
-.I modifiers.
+.I modifiers;
+.I tbl
+recognizes both case-insensitively.
 .
 Classifiers are letters
-(recognized case-insensitively)
 or punctuation symbols;
 modifiers consist of or begin with letters or numerals.
 .
