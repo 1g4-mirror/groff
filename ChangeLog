@@ -113,10 +113,9 @@
 	operating systems, so we should not even try passing them to the
 	font description file opening logic in libgroff.
 
-	* doc/groff.texi.in (Selecting Fonts, Warnings):
+	* doc/groff.texi.in (Selecting Fonts):
 	* man/groff.7.man.in (Request short reference):
-	* man/groff_diff.7.man (New requests):
-	* src/roff/troff.1.man (Warnings): Document it.
+	* man/groff_diff.7.man (New requests): Document it.
 
 2026-12-01  G. Branden Robinson <g.branden.robinson@gmail.com>
 

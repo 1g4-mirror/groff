@@ -23971,8 +23971,7 @@ occurs in compatibility mode.
 
 @item font
 @itemx 131072
-An attempt was made to select a font that has an invalid name
-or does not exist.
+An attempt was made to select a font that does not exist.
 This category is enabled by default.
 
 @item ig
