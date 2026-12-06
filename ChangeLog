@@ -1,3 +1,9 @@
+2026-12-06  G. Branden Robinson <g.branden.robinson@gmail.com>
+
+	* src/devices/grolbp/lbp.cpp (lbp_printer::draw): Fix code style
+	nits.  Parenthesize formally complex expressions.
+	Unparenthesize simple ones.
+
 2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
 
 	* src/devices/grolbp/lbp.cpp

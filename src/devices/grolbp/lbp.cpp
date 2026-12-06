@@ -532,7 +532,7 @@ void lbp_printer::draw(int code, int *p, int np, const environment *env)
     if (np == 0)
       line_thickness = 1;
     else { // troff gratuitously adds an extra 0
-      if (np != 1 && np != 2) {
+      if ((np != 1) && (np != 2)) {
 	error("0 or 1 argument required for thickness");
 	break;
       }
@@ -561,7 +561,7 @@ void lbp_printer::draw(int code, int *p, int np, const environment *env)
       vdmrectangle(env->hpos, env->vpos, p[0], p[1]);
     }
     else {
-      lbpruleabs(env->hpos - 64, env->vpos -64, p[0], p[1]);
+      lbpruleabs((env->hpos - 64), (env->vpos - 64), p[0], p[1]);
       cur_vpos = p[1];
       cur_hpos = p[0];
     }
@@ -586,25 +586,27 @@ void lbp_printer::draw(int code, int *p, int np, const environment *env)
 //  fprintf(stderr, "Circle (%d,%d) Fill %d\n",
 //	    env->hpos, env->vpos, fill_pattern);
     setfillmode(fill_pattern);
-    vdmcircle(env->hpos + (p[0]/2), env->vpos, p[0]/2);
+    vdmcircle((env->hpos + (p[0] / 2)), env->vpos, (p[0] / 2));
     break;
   case 'c':	// Stroked Circle
     if (!vdminited())
       vdmstart();
     setfillmode(0);
-    vdmcircle(env->hpos + (p[0]/2), env->vpos, p[0]/2);
+    vdmcircle((env->hpos + (p[0] / 2)), env->vpos, (p[0] / 2));
     break;
   case 'E':	// Filled Ellipse
     if (!vdminited())
       vdmstart();
     setfillmode(fill_pattern);
-    vdmellipse(env->hpos + (p[0]/2), env->vpos, p[0]/2, p[1]/2, 0);
+    vdmellipse((env->hpos + (p[0] / 2)), env->vpos,
+	       (p[0] / 2), (p[1] / 2), 0);
     break;
   case 'e':	 // Stroked Ellipse
     if (!vdminited())
       vdmstart();
     setfillmode(0);
-    vdmellipse(env->hpos + (p[0]/2), env->vpos, p[0]/2, p[1]/2, 0);
+    vdmellipse((env->hpos + (p[0] / 2)), env->vpos,
+	       (p[0] / 2), (p[1] / 2), 0);
     break;
   case 'a':	// Arc
     if (!vdminited())
@@ -613,19 +615,19 @@ void lbp_printer::draw(int code, int *p, int np, const environment *env)
     // VDM draws arcs clockwise and pic counterclockwise
     // We must compensate for that, exchanging the starting and
     // ending points
-    vdmvarc(env->hpos + p[0], env->vpos+p[1],
-	    int(sqrt(double((p[0]*p[0]) + (p[1]*p[1])))),
+    vdmvarc((env->hpos + p[0]), (env->vpos + p[1]),
+	    int(sqrt(double((p[0] * p[0]) + (p[1] * p[1])))),
 	    p[2], p[3],
-	    (-p[0]), (-p[1]), 1, 2);
+	    -p[0], -p[1], 1, 2);
     break;
   case '~':	// Spline
     if (!vdminited())
       vdmstart();
     setfillmode(0);
-    vdmspline(np/2, env->hpos, env->vpos, p);
+    vdmspline((np / 2), env->hpos, env->vpos, p);
     break;
   case 'f':
-    if (np != 1 && np != 2) {
+    if ((np != 1) && (np != 2)) {
       error("1 argument required for fill");
       break;
     }
