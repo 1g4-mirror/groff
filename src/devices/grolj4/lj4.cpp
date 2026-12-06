@@ -644,7 +644,19 @@ printer *make_printer()
   return new lj4_printer(user_paper_size);
 }
 
-static void usage(FILE *stream);
+static void usage(FILE *stream)
+{
+  fprintf(stream,
+"usage: %s [-l] [-c n] [-d [n]] [-F dir] [-p paper-format] [-w n]"
+" [file ...]\n"
+"usage: %s {-v | --version}\n"
+"usage: %s --help\n",
+	  program_name, program_name, program_name);
+  if (stdout == stream)
+    fputs("\n"
+"Translate the output of troff(1) into PCL 5/LaserJet 4 format.  See\n"
+"the grolj4(1) manual page.\n", stream);
+}
 
 extern "C" int optopt, optind;
 
@@ -761,20 +773,6 @@ int main(int argc, char **argv)
       interpret_troff_output_file(argv[i]);
   }
   return 0;
-}
-
-static void usage(FILE *stream)
-{
-  fprintf(stream,
-"usage: %s [-l] [-c n] [-d [n]] [-F dir] [-p paper-format] [-w n]"
-" [file ...]\n"
-"usage: %s {-v | --version}\n"
-"usage: %s --help\n",
-	  program_name, program_name, program_name);
-  if (stdout == stream)
-    fputs("\n"
-"Translate the output of troff(1) into PCL 5/LaserJet 4 format.  See\n"
-"the grolj4(1) manual page.\n", stream);
 }
 
 // Local Variables:

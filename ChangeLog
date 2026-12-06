@@ -1,5 +1,10 @@
 2026-12-06  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/devices/grolj4/lj4.cpp: Trivially refactor.  Relocate
+	code, obviating forward declaration.
+
+2026-12-06  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/devices/grolbp/lbp.cpp (lbp_printer::polygon): Throw error
 	diagnostic and return early if polygon drawing command specifies
 	more vertices than we can allocate memory to store.
