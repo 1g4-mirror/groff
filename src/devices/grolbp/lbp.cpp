@@ -187,10 +187,10 @@ void lbp_font::handle_unknown_font_command(const char *command,
     // Recognize a bitmapped font by the first character of its name.
     if (arg[0] == 'N')
       this->is_scalable = false;
-    // fprintf(stderr, "Loading font \"%s\" \n", arg);
+//  fprintf(stderr, "Loading font \"%s\" \n", arg);
   }
-  // fprintf(stderr, "Loading font  %s \"%s\" in %s at %d\n",
-  //         command, arg, fn, lineno);
+//fprintf(stderr, "Loading font  %s \"%s\" in %s at %d\n",
+//	  command, arg, fn, lineno);
 }
 
 static void wp54charset()
@@ -261,22 +261,21 @@ inline void lbp_printer::set_line_thickness(int size,
   else {
     if (size < 0)
       // line_thickness =
-      //   (env->size * (font::res/72)) * (linewidth_factor/1000)
+      //   (env->size * (font::res / 72)) * (linewidth_factor / 1000);
       // we ought to check for overflow
-      line_thickness =
-      env->size * linewidth_factor * font::res / 72000;
-    else // size > 0
+      line_thickness = env->size * linewidth_factor * font::res / 72000;
+    else
       line_thickness = size;
-  } // else from if (size == 0)
+  }
   if (line_thickness < 1)
     line_thickness = 1;
   if (vdminited())
     vdmlinewidth(line_thickness);
   req_linethickness = size; // an size requested
-  /*  fprintf(stderr, "thickness: %d == %d, size %d, %d \n",
-	      size, line_thickness, env->size,req_linethickness); */
+//fprintf(stderr, "thickness: %d == %d, size %d, %d \n",
+//	  size, line_thickness, env->size,req_linethickness);
   return;
-} // lbp_printer::set_line_thickness
+}
 
 void lbp_printer::begin_page(int)
 {
@@ -341,12 +340,13 @@ char *lbp_printer::font_name(const lbp_font *f, const int siz)
   }
   (void) memcpy(nam, lbpname + 1, namlen);
   nam[namlen] = '\0';
-  // fprintf(stderr, "Bitmap font '%s' %d %c %c \n", nam, siz, style, ori);
+//fprintf(stderr, "Bitmap font '%s' %d %c %c \n", nam, siz, style, ori);
   /* Since these fonts are available only at certain sizes,
      10 and 17 cpi for courier,  12 and 17 cpi for elite,
      we adjust the resulting size. */
   cpi = 17;
-  // Fortunately there are only two bitmapped fonts shipped with the printer.
+  // Fortunately there are only two bitmapped fonts shipped with the
+  // printer.
   if (!strcasecmp(nam, "courier")) {
     // Courier font
     if (siz >= 12)
@@ -374,7 +374,7 @@ void lbp_printer::set_char(glyph *g, font *f, const environment *env,
   unsigned short symbol_set = code >> 8;
   if (f != cur_font) {
     lbp_font *psf = (lbp_font *)f;
-    // fprintf(stderr, "Loading font %s \"%d\" \n", psf->lbpname, env->size);
+//fprintf(stderr, "Loading font %s \"%d\" \n", psf->lbpname, env->size);
     if (psf->is_scalable) {
       // Scalable font selection is different from bitmaped
       lbpprintf("\033Pz%s.IBML\033\\\033[%d C", psf->lbpname,
@@ -398,7 +398,7 @@ void lbp_printer::set_char(glyph *g, font *f, const environment *env,
 		(int)((env->size * font::res) / 72));
     switch (symbol_set) {
     case 0:
-      lbpputs("\033('$2\033)' 1");	// Select IBML and IBMR1 symbol sets
+      lbpputs("\033('$2\033)' 1");	// Select IBM{L,R1} symbol sets
       break;
     case 1:
       lbpputs("\033(d\033)' 1");	// Select wp54 symbol set
@@ -419,7 +419,8 @@ void lbp_printer::set_char(glyph *g, font *f, const environment *env,
   }
   if (env->size != cur_size) {
     if (!cur_font->is_scalable)
-      lbpprintf("\033Pz%s.IBML\033\\\n", font_name(cur_font, env->size));
+      lbpprintf("\033Pz%s.IBML\033\\\n",
+		font_name(cur_font, env->size));
     else
       lbpprintf("\033[%d C", (int)((env->size * font::res) / 72));
     cur_size = env->size;
@@ -449,7 +450,7 @@ void lbp_printer::vdmstart()
   if (0 /* nullptr */ == f)
     perror("Opening temporary file");
   vdminit(f);
-  if (!changed_origin) {	// we should change the origin only one time
+  if (!changed_origin) { // we should change the origin only one time
     changed_origin = 1;
     vdmorigin(-63, 0);
   }
@@ -509,12 +510,13 @@ inline void lbp_printer::polygon(int hpos, int vpos, int np, int *p)
   }
   points[0] = hpos;
   points[1] = vpos;
-  // fprintf(stderr, "Polygon (%d,%d) ", points[0], points[1]);
+//fprintf(stderr, "Polygon (%d,%d) ", points[0], points[1]);
   for (i = 0; i < np; i++)
     points[i + 2] = p[i];
-  // for (i = 0; i < np; i++) fprintf(stderr, " %d ", p[i]);
-  // fprintf(stderr, "\n");
-  vdmpolygon((np /2) + 1, points);
+//for (i = 0; i < np; i++)
+//  fprintf(stderr, " %d ", p[i]);
+//fprintf(stderr, "\n");
+  vdmpolygon((np / 2) + 1, points);
 }
 
 void lbp_printer::draw(int code, int *p, int np, const environment *env)
@@ -545,9 +547,9 @@ void lbp_printer::draw(int code, int *p, int np, const environment *env)
     if (!vdminited())
       vdmstart();
     vdmline(env->hpos, env->vpos, p[0], p[1]);
-/*     fprintf(stderr, "\nline: %d,%d - %d,%d thickness %d == %d\n",
-             env->hpos - 64,env->vpos -64, env->hpos - 64 + p[0],
-             env->vpos -64 + p[1], env->size, line_thickness);*/
+//  fprintf(stderr, "\nline: %d,%d - %d,%d thickness %d == %d\n",
+//	    env->hpos - 64,env->vpos -64, env->hpos - 64 + p[0],
+//	    env->vpos -64 + p[1], env->size, line_thickness);
     break;
   case 'R':	// Rule
     if (np != 2) {
@@ -563,8 +565,8 @@ void lbp_printer::draw(int code, int *p, int np, const environment *env)
       cur_vpos = p[1];
       cur_hpos = p[0];
     }
-    // fprintf(stderr, "\nrule: thickness %d == %d\n",
-    //         env->size, line_thickness);
+//  fprintf(stderr, "\nrule: thickness %d == %d\n",
+//	    env->size, line_thickness);
     break;
   case 'P':	// Filled Polygon
     if (!vdminited())
@@ -581,8 +583,8 @@ void lbp_printer::draw(int code, int *p, int np, const environment *env)
   case 'C':	// Filled Circle
     if (!vdminited())
       vdmstart();
-    // fprintf(stderr, "Circle (%d,%d) Fill %d\n",
-    //         env->hpos, env->vpos, fill_pattern);
+//  fprintf(stderr, "Circle (%d,%d) Fill %d\n",
+//	    env->hpos, env->vpos, fill_pattern);
     setfillmode(fill_pattern);
     vdmcircle(env->hpos + (p[0]/2), env->vpos, p[0]/2);
     break;
@@ -627,7 +629,7 @@ void lbp_printer::draw(int code, int *p, int np, const environment *env)
       error("1 argument required for fill");
       break;
     }
-    // fprintf(stderr, "Fill %d\n", p[0]);
+//  fprintf(stderr, "Fill %d\n", p[0]);
     if ((p[0] == 1) || (p[0] >= 1000)) { // Black
       fill_pattern = 1;
       break;
