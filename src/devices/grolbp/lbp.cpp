@@ -500,13 +500,13 @@ inline void lbp_printer::polygon(int hpos, int vpos, int np, int *p)
     return;
   }
   int *points, i;
-  size_t pointslen = static_cast<size_t>(np) + 2;
+  size_t npoints = static_cast<size_t>(np) + 2;
   try {
-    points = new int[pointslen];
+    points = new int[npoints];
   }
   catch (const std::bad_alloc &) {
     fatal("cannot allocate %1 bytes for storage of polygon point list",
-	  pointslen * sizeof(int));
+	  npoints * sizeof(int));
   }
   points[0] = hpos;
   points[1] = vpos;
