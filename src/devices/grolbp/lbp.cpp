@@ -646,14 +646,14 @@ void lbp_printer::draw(int code, int *p, int np, const environment *env)
     }
     if ((p[0] > 1) && (p[0] < 1000))
       {
-	if (p[0] >= 990)  fill_pattern = -23;
-	else if (p[0] >= 700)  fill_pattern = -28;
-	else if (p[0] >= 500)  fill_pattern = -27;
-	else if (p[0] >= 400)  fill_pattern = -26;
-	else if (p[0] >= 300)  fill_pattern = -25;
-	else if (p[0] >= 200)  fill_pattern = -22;
-	else if (p[0] >= 100)  fill_pattern = -24;
-	else fill_pattern = -21;
+	     if (p[0] >= 990) fill_pattern = -23;
+	else if (p[0] >= 700) fill_pattern = -28;
+	else if (p[0] >= 500) fill_pattern = -27;
+	else if (p[0] >= 400) fill_pattern = -26;
+	else if (p[0] >= 300) fill_pattern = -25;
+	else if (p[0] >= 200) fill_pattern = -22;
+	else if (p[0] >= 100) fill_pattern = -24;
+	else                  fill_pattern = -21;
       }
     break;
   case 'F':
