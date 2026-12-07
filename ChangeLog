@@ -1910,8 +1910,9 @@
 
 2026-07-27  G. Branden Robinson <g.branden.robinson@gmail.com>
 
-	* src/roff/troff/input.cpp: Revise `shift` request behavior;
-	perform no operation if the argument is invalid.
+	* src/roff/troff/input.cpp (shift_request): Revise `shift`
+	request behavior; perform no operation if the argument is
+	invalid.
 
 	Fixes <https://savannah.gnu.org/bugs/?68571>.
 
