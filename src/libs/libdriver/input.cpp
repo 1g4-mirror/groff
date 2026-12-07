@@ -1015,6 +1015,8 @@ next_command(void)
 
    Return: True if odd, false otherwise.
 */
+// TODO: Eliminate.  Open-code `(n % 2) == 1` instead.
+// --GBR
 inline bool
 odd(const int n)
 {
