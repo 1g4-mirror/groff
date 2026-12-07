@@ -1504,8 +1504,8 @@ static void space_size() // .ss
   int n;
   if (read_integer(&n)) {
     if (n < 0)
-      warning(WARN_RANGE, "ignoring negative interword space size:"
-			  " '%1'", n);
+      warning(WARN_RANGE, "ignoring negative minimum interword space"
+			  " size: '%1'", n);
     else
       curenv->set_interword_space_size(n);
     if (input_has_pending_argument() && read_integer(&n))

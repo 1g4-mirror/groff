@@ -1,5 +1,10 @@
 2026-12-07  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/roff/troff/env.cpp (space_size): Align diagnostic message
+	wording with the terminology in our documentation.
+
+2026-12-07  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/roff/troff/node.cpp (read_and_resolve_font_identifier):
 	Avoid core dump when font identifier is completely invalid.
 
