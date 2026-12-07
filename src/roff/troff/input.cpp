@@ -5562,7 +5562,7 @@ static void interpolate_positional_parameter(symbol nm)
   const char *s = nm.contents();
   if (0 /* nullptr */ == s || '\0' == *s)
     copy_mode_error("missing positional argument number in copy mode");
-  else if (s[1] == 0 && csdigit(s[0]))
+  else if (csdigit(s[0]) && s[1] == '\0')
     input_stack::push(input_stack::get_arg(s[0] - '0'));
   else if (s[0] == '*' && s[1] == '\0') {
     int limit = input_stack::nargs();
