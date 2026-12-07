@@ -1,6 +1,12 @@
 2026-12-07  G. Branden Robinson <g.branden.robinson@gmail.com>
 
 	* src/roff/troff/input.cpp (interpolate_positional_parameter):
+	Slightly refactor.  Avoid repeated comparisons to null byte.
+	Add distinct error diagnostic for invalid syntax like `\$X`.
+
+2026-12-07  G. Branden Robinson <g.branden.robinson@gmail.com>
+
+	* src/roff/troff/input.cpp (interpolate_positional_parameter):
 	Fix code style nits.  Arrange check for null byte acting as
 	string terminator consistently with the other branches of the
 	control flow in this function.  Compare value of type `char` to

@@ -5562,7 +5562,8 @@ static void interpolate_positional_parameter(symbol nm)
   const char *s = nm.contents();
   if (0 /* nullptr */ == s || '\0' == *s)
     copy_mode_error("missing positional argument number in copy mode");
-  else if (csdigit(s[0]) && s[1] == '\0')
+  else if (s[1] == '\0') { // Is the parameter a single character?
+  if (csdigit(s[0]))
     input_stack::push(input_stack::get_arg(s[0] - '0'));
   else if (s[0] == '*' && s[1] == '\0') {
     int limit = input_stack::nargs();
@@ -5582,7 +5583,7 @@ static void interpolate_positional_parameter(symbol nm)
       input_stack::push(make_temp_iterator(args.contents()));
     }
   }
-  else if (s[0] == '@' && s[1] == '\0') {
+  else if (s[0] == '@') {
     int limit = input_stack::nargs();
     string args;
     for (int i = 1; i <= limit; i++) {
@@ -5604,7 +5605,7 @@ static void interpolate_positional_parameter(symbol nm)
       input_stack::push(make_temp_iterator(args.contents()));
     }
   }
-  else if (s[0] == '^' && s[1] == '\0') {
+  else if (s[0] == '^') {
     int limit = input_stack::nargs();
     string args;
     int c = input_stack::peek();
@@ -5623,6 +5624,11 @@ static void interpolate_positional_parameter(symbol nm)
       args += '\0';
       input_stack::push(make_temp_iterator(args.contents()));
     }
+  }
+  else
+    error("invalid position '%1' after '$'"
+	  " in positional argument interpolation escape sequence",
+	  s[0]);
   }
   else {
     const char *p;
