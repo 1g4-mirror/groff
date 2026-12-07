@@ -1,3 +1,8 @@
+2026-12-07  G. Branden Robinson <g.branden.robinson@gmail.com>
+
+	* src/roff/troff/node.cpp (read_and_resolve_font_identifier):
+	Avoid core dump when font identifier is completely invalid.
+
 2026-12-06  G. Branden Robinson <g.branden.robinson@gmail.com>
 
 	* src/devices/grolj4/lj4.cpp (usage): Align synopsis with that

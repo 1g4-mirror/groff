@@ -7197,6 +7197,8 @@ static bool read_and_resolve_font_identifier(font_lookup_info *flinfo)
 	flinfo->position = mp;
     }
   }
+  else
+    return false;
   flinfo->unresolved_position = mp;
   flinfo->position = curenv->get_family()->resolve(mp);
   return (flinfo->position != FONT_NOT_MOUNTED);
