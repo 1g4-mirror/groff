@@ -398,8 +398,8 @@ IntArray *get_D_fixed_args(const size_t);
 IntArray *get_D_fixed_args_odd_dummy(const size_t);
 				// read in a fixed number of integer
 				// arguments plus optional dummy
-IntArray *get_D_variable_args(void);
-                                // variable, even number of int args
+IntArray *get_D_variable_args(char);
+                                // variadic drawing subcommand
 char *get_extended_arg(void);	// argument for 'x X' (several lines)
 IntArg get_integer_arg(void);	// read in next integer argument
 IntArray *get_possibly_integer_args();
@@ -725,15 +725,34 @@ get_D_fixed_args_odd_dummy(const size_t number)
 
    Return: New IntArray of the retrieved arguments.
 */
+// XXX: Why do we go ahead and run the device's handler when we throw
+// errors here?  Either we should be throwing warnings instead of
+// errors in these cases, or returning a null pointer indicating an
+// invalid parse. --GBR
+// XXX: We should loosen the syntax to be fully variadic, relaxing the
+// silly assumption that drawing subcommands present a vector of
+// coordinate pairs.  No sooner did Kernighan pronounce that rule than
+// he broke it with the `c` (circle) drawing subcommand.  I think his
+// idea was to prepare for "extension" subcommands and permit a driver
+// that didn't support them to still be able to move the drawing
+// position correctly.  However that anticipation dashed on the rocks
+// almost immediately because some of the first extensions implemented
+// were for drawing subcommands that didn't affect the drawing position
+// at all (or shouldn't have), like `D t` to set the stroke thickness
+// and `D f` to set the (grayscale-only) fill color.  Beyond that,
+// drawing subcommands have seen little extension apart from groff's
+// filled figures.  That's why we should rip the
+// `STUPID_DRAWING_POSITIONING` adhesive bandage off. --GBR
 IntArray *
-get_D_variable_args()
+get_D_variable_args(char subcommand)
 {
   IntArray *args = get_possibly_integer_args();
   size_t n = args->len();
   if (n <= 0)
-    error("no arguments found");
+    error("drawing subcommand '%1' requires arguments", subcommand);
   if (odd(n))
-    error("even number of arguments expected");
+    error("drawing subcommand '%1' expects an even number of arguments,"
+	  " got %2", subcommand, n);
   skip_line_D();
   return args;
 }
@@ -1328,7 +1347,7 @@ parse_D_command()
     // fall through
   default:			// unknown options are passed to device
     {
-      IntArray *args = get_D_variable_args();
+      IntArray *args = get_D_variable_args(char(subcmd));
       send_draw(subcmd, args);
       position_to_end_of_args(args);
       delete args;
@@ -1409,7 +1428,7 @@ parse_D_command()
   case 'p':			// Dp: draw closed polygon line
   case 'P':			// DP: draw solid closed polygon
     {
-      IntArray *args = get_D_variable_args();
+      IntArray *args = get_D_variable_args(char(subcmd));
       send_draw(subcmd, args);
 #   ifdef STUPID_DRAWING_POSITIONING
       // final args positioning
