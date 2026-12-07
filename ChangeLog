@@ -1,5 +1,10 @@
 2026-12-07  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/roff/troff/input.cpp (read_input_until_terminator): Fix
+	redundant wording in error diagnostic.
+
+2026-12-07  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/roff/troff/input.cpp (interpolate_positional_parameter):
 	Slightly refactor.  Avoid repeated comparisons to null byte.
 	Add distinct error diagnostic for invalid syntax like `\$X`.

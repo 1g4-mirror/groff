@@ -3460,8 +3460,8 @@ static symbol read_input_until_terminator(bool want_diagnostic,
       assert(buf[i] != ' '); // ensure caller handled spaces
       // Some requests skip invalid identifiers; most abort the
       // operation.
-      error("identifier containing invalid character code %1"
-	    " is invalid", static_cast<int>(buf[i]));
+      error("identifier containing character code %1 is invalid",
+	    static_cast<int>(buf[i]));
       delete[] buf;
       return NULL_SYMBOL;
     }
