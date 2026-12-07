@@ -3336,11 +3336,13 @@ void skip_line()
 
 static void configure_att_compatibility_mode_request() // .cp
 {
-  int n;
-  if (input_has_pending_argument() && read_integer(&n))
-    want_att_compat = (n > 0);
-  else
+  if (!input_has_pending_argument())
     want_att_compat = true;
+  else {
+    int n;
+    if (read_integer(&n))
+      want_att_compat = (n > 0);
+  }
   skip_line();
 }
 
