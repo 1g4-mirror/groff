@@ -2907,11 +2907,23 @@ void do_input_trap(bool respect_continuation)
   skip_line();
 }
 
+// Set up an AT&T troff-compatible input trap that ignores the `\c`
+// escape sequence when counting productive input lines.
 static void input_trap() // .it
 {
+  // TODO?  Because if you have input that is being "captured" by an
+  // input trap, you can always "defeat" a `\c` by adding a word space
+  // (if filling) or a newline (if not).  But you can't really go the
+  // other way.
+//if (want_att_compat)
+//  do_input_trap(false);
+//else
+//  do_input_trap(true);
   do_input_trap(false);
 }
 
+// Set up an input trap that treats the `\c` escape sequence as
+// connecting productive input lines.
 static void input_trap_continued() // .itc
 {
   do_input_trap(true);
@@ -3178,6 +3190,7 @@ tab_type environment::distance_to_next_tab(hunits *distance, hunits *leftpos)
 }
 
 // XXX: Field characters are global; shouldn't they be environmental?
+// XXX: Need special argument reader: delimiter followed by character.
 static void field_characters_request() // .fc
 {
   field_delimiter_char = read_character();
