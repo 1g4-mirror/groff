@@ -2326,7 +2326,8 @@ static inline void maybe_warn_about_portability(int cc)
 {
   if (want_att_compat)
     warning(WARN_SYNTAX, "an escaped '%1'"
-	    " is not portable to AT&T troff", char(cc));
+	    " is not portable to AT&T troff",
+	    char(cc));
 }
 
 void token::next()
@@ -7524,8 +7525,8 @@ static bool is_conditional_expression_true()
     want_test_sense_inverted = !want_test_sense_inverted;
     if (want_att_compat && (nbangs > 1) && !warned_about_bangs) {
       warning(WARN_SYNTAX, "use of multiple complementation operators"
-	      " '!' in a conditional expression is not portable to AT&T"
-	      " troff");
+	      " '!' in a conditional expression"
+	      " is not portable to AT&T troff");
       warned_about_bangs = true;
     }
   }
@@ -7541,8 +7542,8 @@ static bool is_conditional_expression_true()
     case int('r'): // TODO: grochar
     case int('v'): // TODO: grochar
       warning(WARN_SYNTAX,
-	      "conditional expression operator '%1' is not portable to"
-	      " AT&T troff",
+	      "conditional expression operator '%1'"
+	      " is not portable to AT&T troff",
 	      char(c));
 	      // TODO: "; treating as output comparison delimiter", c);
       break;
