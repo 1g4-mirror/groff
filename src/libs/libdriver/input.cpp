@@ -723,12 +723,9 @@ get_D_fixed_args_odd_dummy(const size_t number)
    - Error on non-digit characters different from these.
    - A final line skip is performed (except for EOF).
 
-   Return: New IntArray of the retrieved arguments.
+   Return: New IntArray of the retrieved arguments, or a null pointer if
+   the arguments after the subcommand are invalid.
 */
-// XXX: Why do we go ahead and run the device's handler when we throw
-// errors here?  Either we should be throwing warnings instead of
-// errors in these cases, or returning a null pointer indicating an
-// invalid parse. --GBR
 // XXX: We should loosen the syntax to be fully variadic, relaxing the
 // silly assumption that drawing subcommands present a vector of
 // coordinate pairs.  No sooner did Kernighan pronounce that rule than
@@ -748,11 +745,15 @@ get_D_variable_args(char subcommand)
 {
   IntArray *args = get_possibly_integer_args();
   size_t n = args->len();
-  if (n <= 0)
+  if (n <= 0) {
     error("drawing subcommand '%1' requires arguments", subcommand);
-  if (odd(n))
+    return 0 /* nullptr */;
+  }
+  if (odd(n)) {
     error("drawing subcommand '%1' expects an even number of arguments,"
 	  " got %2", subcommand, n);
+    return 0 /* nullptr */;
+  }
   skip_line_D();
   return args;
 }
@@ -1350,8 +1351,10 @@ parse_D_command()
   default:			// unknown options are passed to device
     {
       IntArray *args = get_D_variable_args(char(subcmd));
-      send_draw(subcmd, args);
-      position_to_end_of_args(args);
+      if (args != 0 /* nullptr */) {
+	send_draw(subcmd, args);
+	position_to_end_of_args(args);
+      }
       delete args;
       break;
     }
@@ -1431,11 +1434,13 @@ parse_D_command()
   case 'P':			// DP: draw solid closed polygon
     {
       IntArray *args = get_D_variable_args(char(subcmd));
-      send_draw(subcmd, args);
+      if (args != 0 /* nullptr */) {
+	send_draw(subcmd, args);
 #   ifdef STUPID_DRAWING_POSITIONING
-      // final args positioning
-      position_to_end_of_args(args);
+	// final args positioning
+	position_to_end_of_args(args);
 #   endif
+      }
       delete args;
       break;
     }

@@ -1,5 +1,17 @@
 2026-12-06  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/libs/libdriver/input.cpp: Stop dispatching to the output
+	driver a variadic drawing subcommand with an argument list
+	known to be invalid.
+	(get_D_variable_args): Return a null pointer when given no
+	arguments, or an odd number of them.
+	(parse_D_command): Check pointer returned by
+	`get_D_variable_args()` for nullity; do not "send" the drawing
+	command to the output driver, nor update the drawing position,
+	if it is null.
+
+2026-12-06  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/libs/libdriver/input.cpp: Improve diagnostics when
 	handling drawing subcommands.
 	(get_D_variable_args): Function now takes a `char` argument
