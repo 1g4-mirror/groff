@@ -1,3 +1,11 @@
+2026-12-06  G. Branden Robinson <g.branden.robinson@gmail.com>
+
+	[groff]: Test `cp` request's handling of an invalid argument.
+
+	* src/roff/groff/tests/error-cp-request-given-bogus-argument.sh:
+	New file; do it.
+	* src/roff/groff/groff.am: Update `groff_TESTS` to run test.
+
 2026-12-02  G. Branden Robinson <g.branden.robinson@gmail.com>
 
 	[troff]: The new `pft` request wasn't complaining about font

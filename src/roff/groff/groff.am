@@ -109,6 +109,7 @@ groff_TESTS = \
   src/roff/groff/tests/error-badly-delimited-escape-sequences.sh \
   src/roff/groff/tests/error-chop-request-given-bogus-argument.sh \
   src/roff/groff/tests/error-close-request-given-empty-argument.sh \
+  src/roff/groff/tests/error-cp-request-given-bogus-argument.sh \
   src/roff/groff/tests/error-defcolor-request-given-bogus-arguments.sh \
   src/roff/groff/tests/error-dt-request-given-bogus-arguments.sh \
   src/roff/groff/tests/error-ev-request-given-bogus-argument.sh \
