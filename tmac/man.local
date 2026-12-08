@@ -1,22 +1,24 @@
-.\" This file is loaded by an.tmac.
+.\" an.tmac loads this file.
 .\"
-.\" Put local modifications to groff_man(7)'s behavior here.
+.\" Put local modifications to the groff man package's behavior here.
+.\" See groff_man(7).
 .\"
 .\" Some nroff devices or pager programs may not gracefully handle OSC 8
 .\" hyperlink escape sequences that they don't understand.  You might
 .\" also un-comment the control line below if the terminal emulators
 .\" most used on the system lack OSC 8 support altogether; that way URLs
 .\" and email addresses specified as arguments to the `UR` and `MT`
-.\" macros will be formatted as text in the document.  However, the
-.\" less(1) pager, as of version 703, compensates for terminals lacking
-.\" OSC 8 support.  Consult its help screen or man page.
-.\" .if n .if !r U .nr U 0
+.\" macros format as text in the document.  Doing so is unnecessary if
+.\" the default (or most often used) pager on the system is less(1);
+.\" as of version 703, it compensates for terminals lacking OSC 8
+.\" support.  Consult less's help screen or man page.
+.\".if n .if !r U .nr U 0
 .\"
 .\" "CW" is not a portable font name, but some man pages use it anyway.
 .\" Uncomment this to suppress warnings produced by such pages.  This
 .\" test remaps the font to roman ("R") on nroff (terminal) devices.
 .\" You might prefer to remap it to bold ("B") instead.
-.\" .if n .ftr CW R
+.\".if n .ftr CW R
 .\"
 .\" A de facto standard URL format for man pages is recognized
 .\" everywhere except Apple, where different macOS applications expect
@@ -26,7 +28,7 @@
 .\"   3: man:groff.1           -- Bwana (Mac OS X)
 .\"   4: x-man-doc://1/groff   -- ManOpen (Mac OS X pre-2005)
 .\" Set this register to configure which the `MR` macro uses.
-.\" .nr an*MR-URL-format 1
+.\".nr an*MR-URL-format 1
 .\"
 .\" Local Variables:
 .\" mode: nroff
