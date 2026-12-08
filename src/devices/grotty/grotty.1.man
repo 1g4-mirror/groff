@@ -10,7 +10,7 @@ output driver for typewriter-like (terminal) devices
 .\" ====================================================================
 .\"
 .\" Copyright 1989-2025 Free Software Foundation, Inc.
-.\"           2019-2024 G. Branden Robinson
+.\"           2019-2026 G. Branden Robinson
 .\"
 .\" Permission is granted to make and distribute verbatim copies of this
 .\" manual provided the copyright notice and this permission notice are
@@ -200,24 +200,43 @@ option below.
 .
 When paging
 .IR grotty 's
-output with
-.MR less 1 ,
-the latter program must be instructed to pass SGR and OSC sequences
-through to the device;
-its
-.B \-R
-option is one way to achieve this
-.RI ( less
-version 566 or later is required for OSC\~8 support).
+output,
+as is often done when viewing man pages in a terminal emulator,
+it can be necessary to instruct the pager program
+to pass SGR and OSC sequences through to the output device.
 .
-Consequently,
-programs like
-.MR man 1
-that page
-.I roff
-documents with
+For example,
+some versions of the GNU
+.MR less 1
+pager program must be given the
+.B \-R
+option
+via the command line
+or the
+.I LESS
+environment variable to achieve this.
+.
+OSC\~8 support requires
 .I less
-must call it with an appropriate option.
+version 566 or later,
+and as of version 661,
+it supports navigating these hyperlinks
+via input commands starting with Control+O.
+.
+.I less
+version 712 or later operates by default as if
+.B \-R
+is specified.
+.
+.
+.P
+ECMA-48 requires that conforming applications
+discard well-formed escape sequences that they do not support.
+.
+If your pager or terminal emulator
+emits SGR or OSC escape sequences to the display
+when configured to interpret them,
+it is buggy.
 .
 .
 .\" ====================================================================
@@ -305,6 +324,17 @@ through
 or
 .MR colcrt 1
 to remove them.
+.
+.
+.P
+If you desire a plain-text character stream,
+.\" ...meaning, only graphical characters plus space, line feed, and:
+.\" ...tab, only if `-h` is specified;
+.\" ...form feed, only if `-f` is specified.
+set the
+.I TERM
+environment variable to
+.RB \[lq] dumb \[rq].
 .
 .
 .\" ====================================================================
