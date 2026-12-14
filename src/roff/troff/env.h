@@ -288,14 +288,14 @@ public:
   int get_line_spacing();		// .L
   vunits total_post_vertical_spacing();
   int get_point_size() { return size.to_scaled_points(); }
-  font_size get_font_size() { return size; }
-  int get_size() { return size.to_units(); }
-  int get_requested_point_size() { return requested_size; }
+  font_size get_font_size() { return size; }	// .ps
+  int get_size() { return size.to_units(); }	// .s
+  int get_requested_point_size() { return requested_size; } // .psr
   int get_char_height() { return char_height; }
   int get_char_slant() { return char_slant; }
   hunits get_digit_width();
   int get_font() { return fontno; };	// .f
-  int get_zoom();			// .zoom
+  int get_zoom();			// .fzoom
   int get_numbering_nodes();		// .nm
   font_family *get_family() { return family; }
   hunits get_emboldening_offset();	// .b
@@ -303,13 +303,13 @@ public:
   int get_filling();			// .u
   void configure_filling(bool);
   hunits get_indent();			// .i
-  hunits get_temporary_indent();
+  hunits get_temporary_indent();	// .ti
   void set_temporary_indent(hunits);
   void cancel_temporary_indent();
   hunits get_line_length();		// .l
   hunits get_saved_line_length();	// .ll
   hunits get_saved_indent();		// .in
-  hunits get_title_length();
+  hunits get_title_length();		// .lt
   hunits get_prev_char_width();		// .w
   hunits get_prev_char_skew();
   vunits get_prev_char_height();
@@ -318,8 +318,8 @@ public:
   hunits get_prev_text_length();	// .n
   hunits get_space_width() { return env_space_width(this); }
   int get_space_size() { return space_size; }	// in ems/36
-  int get_sentence_space_size() { return sentence_space_size; }
-  void set_interword_space_size(int);
+  int get_sentence_space_size() { return sentence_space_size; } // .sss
+  void set_interword_space_size(int);	// .ss
   void reset_supplemental_intersentence_space_size();
   void set_supplemental_intersentence_space_size(int);
   hunits get_narrow_space_width() { return env_narrow_space_width(this); }
