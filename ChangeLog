@@ -371,9 +371,10 @@
 	* src/roff/troff/troff.am (src/roff/troff/majorminor.cpp):
 	Interpolate `REVISION_NUM`, not `REVISION` into generated file.
 
-	Fixes <https://savannah.gnu.org/bugs/?68908>.  Problem dates
-	back to refactoring of groff build to compute version number
-	from Git information; commit 1264531310, 2018-01-14.
+	Fixes <https://savannah.gnu.org/bugs/?68908>.  Thanks to Dave
+	Kemper for the report and discussion.  Problem dates back to
+	refactoring of groff build to compute version number from Git
+	information; commit 1264531310, 2018-01-14.
 
 2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
 
