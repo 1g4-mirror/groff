@@ -78,6 +78,7 @@ groff_TESTS = \
   src/roff/groff/tests/device-request-works.sh \
   src/roff/groff/tests/devicem-request-works.sh \
   src/roff/groff/tests/do-not-abort-applying-tr-request-to-non-char.sh \
+  src/roff/groff/tests/do-not-crash-if-PATH-is-unset.sh \
   src/roff/groff/tests/do-not-crash-on-backslash-X-if-font-invalid.sh \
   src/roff/groff/tests/do-not-crash-on-mismatched-diversion-request.sh \
   src/roff/groff/tests/do-not-crash-on-missing-fschar-argument.sh \

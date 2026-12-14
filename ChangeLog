@@ -1,5 +1,13 @@
 2026-12-14  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	[groff]: Regression-test Savannah #69039.
+
+	* src/roff/groff/tests/do-not-crash-if-PATH-is-unset.sh: New
+	file; do it.
+	* src/roff/groff/groff.am: Update `groff_TESTS` to run test.
+
+2026-12-14  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	[groff]: Work around LLVM/Android's defeat of LeakSanitizer.
 	If you try to use it, your executable abnormally exits, causing
 	some of our automated tests to fail.
