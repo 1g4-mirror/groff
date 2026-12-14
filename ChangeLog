@@ -1,3 +1,13 @@
+2026-12-14  G. Branden Robinson <g.branden.robinson@gmail.com>
+
+	[groff]: Work around LLVM/Android's defeat of LeakSanitizer.
+	If you try to use it, your executable abnormally exits, causing
+	some of our automated tests to fail.
+
+	* src/roff/groff/tests/leak-add-hyphenation-exception-word.sh:
+	* src/roff/groff/tests/leak-hyphenation-pattern-file-reader.sh:
+	Skip test if LLVM/Android appears to be in use.
+
 2026-12-07  G. Branden Robinson <g.branden.robinson@gmail.com>
 
 	* src/roff/troff/input.cpp (read_input_until_terminator): Fix

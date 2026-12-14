@@ -18,6 +18,7 @@
 # along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 groff="${abs_top_builddir:-.}/test-groff"
+addftinfo="${abs_top_builddir:-.}/addftinfo" # see below
 
 # Locate directory containing our test artifacts.
 artifacts_dir=
@@ -36,6 +37,18 @@ done
 if [ -z "$artifacts_dir" ]
 then
     echo "cannot find test artifact directory; skipping" >&2
+    exit 77 # skip
+fi
+
+# LLVM developers assert that "LSan on Android is broken"; their
+# disablement of it breaks our LSan-based tests.  We detect this
+# sabotage by seeing if a groff executable thought to be leak-free
+# (in one execution trace) fails.
+#
+# https://github.com/llvm/llvm-project/commit/a32910588b1ef65c5d411121375b1a03d99e3ba2
+if ! "$addftinfo" --help
+then
+    echo "LeakSanitizer not supported; skipping" >&2
     exit 77 # skip
 fi
 
