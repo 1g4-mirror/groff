@@ -1863,7 +1863,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 .\" ***************************
 .\" Numbered headings.
 .\" Track the level of the most recently declared heading.
-.nr nh*hl 0
+.nr nh*heading-level 0
 .\" SN-DOT and SN-NO-DOT represent the section number of
 .\" the current heading, with and without a terminating dot.
 .ds SN-DOT
@@ -1879,50 +1879,50 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 .if \\n[NHbox] .br \" needed to fire off @NH-end if 2 NH's adjacent
 .ie '\\$1'S' \{\
 .	shift
-.	nr nh*hl 0
+.	nr nh*heading-level 0
 .	while \\n[.$] \{\
-.		nr nh*hl +1
-.		nr H\\n[nh*hl] 0\\$1
+.		nr nh*heading-level +1
+.		nr H\\n[nh*heading-level] 0\\$1
 .		shift
 .	\}
-.	if !\\n[nh*hl] \{\
+.	if !\\n[nh*heading-level] \{\
 .		nr H1 1
-.		nr nh*hl 1
+.		nr nh*heading-level 1
 .		@error missing arguments to .NH S
 .	\}
 .\}
 .el \{\
-.	nr nh*ohl \\n[nh*hl]
+.	nr nh*ohl \\n[nh*heading-level]
 .	ie \\n[.$] \{\
-.		nr nh*hl 0\\$1
-.		ie \\n[nh*hl]<=0 \{\
+.		nr nh*heading-level 0\\$1
+.		ie \\n[nh*heading-level]<=0 \{\
 .			nr nh*ohl 0
-.			nr nh*hl 1
+.			nr nh*heading-level 1
 .		\}
 .		el \{\
-.			if \\n[nh*hl]-\\n[nh*ohl]>1 \{\
+.			if \\n[nh*heading-level]-\\n[nh*ohl]>1 \{\
 .				ds nh*msg .NH \\n[nh*ohl] followed by\"
-.				as nh*msg " .NH \\n[nh*hl]\"
+.				as nh*msg " .NH \\n[nh*heading-level]\"
 .				@warning \\*[nh*msg]
 .				rm nh*msg
 .			\}
 .		\}
 .	\}
-.	el .nr nh*hl 1
-.	while \\n[nh*hl]>\\n[nh*ohl] \{\
+.	el .nr nh*heading-level 1
+.	while \\n[nh*heading-level]>\\n[nh*ohl] \{\
 .		nr nh*ohl +1
 .		nr H\\n[nh*ohl] 0
 .	\}
-.	nr H\\n[nh*hl] +1
+.	nr H\\n[nh*heading-level] +1
 .\}
 .ds SN-NO-DOT \\n(H1
 .nr nh*i 1
-.while \\n[nh*i]<\\n[nh*hl] \{\
+.while \\n[nh*i]<\\n[nh*heading-level] \{\
 .	nr nh*i +1
 .	as SN-NO-DOT .\\n[H\\n[nh*i]]
 .\}
 .ds SN-DOT \\*[SN-NO-DOT].
-.nr sh*psincr (\\n[GROWPS]-\\n[nh*hl])*\\n[PSINCR]
+.nr sh*psincr (\\n[GROWPS]-\\n[nh*heading-level])*\\n[PSINCR]
 .SH-NO-TAG
 .DEVTAG-NH "\\$1"
 .if '\*(.T'html' .nr s@devtag-needs-end-of-heading 1
@@ -1942,7 +1942,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 .  chop @NHpdf
 \&\\*[@NHpdf]
 .  asciify @NHpdf
-.  ie \\n[PDFFEAT]>0 .pdfbookmark -T \\*[nh*bm] \\n[nh*hl] "\\*[@NHpdf]"
+.  ie \\n[PDFFEAT]>0 .pdfbookmark -T \\*[nh*bm] \\n[nh*heading-level] \
+"\\*[@NHpdf]"
 .  el \{\
 .     nr pdf:bm.nk +1
 .     if !d pdf:bm\\n[pdf:bm.nk].tag \{\
@@ -2034,7 +2035,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 .\" Rudimentary integration hook, to be called after NH
 .de XN de
 .\" .XN <text>
-.ie \\n[nh*hl] .toc*xn-init \\$@
+.ie \\n[nh*heading-level] .toc*xn-init \\$@
 .el \{\
 .	@error .XN is not allowed before .NH
 .	nop \&\\$*
@@ -2045,7 +2046,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 .rm \\$0
 .de XN-REPLACEMENT
 .XN-INIT
-.XH-UPDATE-TOC \\n[nh*hl] \\$@
+.XH-UPDATE-TOC \\n[nh*heading-level] \\$@
 \&\\$*
 .sp
 ..
