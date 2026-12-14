@@ -394,6 +394,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 .nop \\*[\\$0]\\
 ..
 .
+.\" When the package is not yet initialized, most roads lead to `LP`.
 .als IP LP
 .als PP LP
 .als XP LP
@@ -407,6 +408,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 .als XR LP
 .als XM LP
 .
+.\" Once in the abstract, most package macros take normal meanings.
 .de cov*ab-init
 .als cov*ab-init @nop
 .als LP @LP
@@ -1860,7 +1862,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 .\" ******** module nh ********
 .\" ***************************
 .\" Numbered headings.
-.\" nh*hl is the level of the last heading
+.\" Track the level of the most recently declared heading.
 .nr nh*hl 0
 .\" SN-DOT and SN-NO-DOT represent the section number of
 .\" the current heading, with and without a terminating dot.
