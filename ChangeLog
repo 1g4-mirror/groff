@@ -650,7 +650,7 @@
 	not peeking, simply return the logical inverse of
 	`token::is_terminator()` on the next token.  Together, these
 	mean that this function now regards a right-brace escape
-	sequence as treating an argument as "not pending".
+	sequence as indicating that an argument is "not pending".
 
 2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
 
