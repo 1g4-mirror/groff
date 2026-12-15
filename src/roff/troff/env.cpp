@@ -1490,6 +1490,7 @@ static void override_available_type_sizes_request() // .sizes
     p = strtok(0 /* nullptr */, " \t");
   }
   font_size::init_size_list(sizes);
+  // XXX: Why not `skip_line()`?
   tok.next();
 }
 
@@ -1522,6 +1523,7 @@ static void space_size() // .ss
 
 static void fill() // .fi
 {
+  // XXX: Why not `skip_line()`?
   while (!tok.is_terminator())
     tok.next();
   if (was_invoked_with_regular_control_character)
@@ -1532,6 +1534,7 @@ static void fill() // .fi
 
 static void no_fill() // .nf
 {
+  // XXX: Why not `skip_line()`?
   while (!tok.is_terminator())
     tok.next();
   if (was_invoked_with_regular_control_character)
@@ -1560,6 +1563,7 @@ void center() // .ce
     n = 1;
   else if (n < 0)
     n = 0;
+  // XXX: Why not `skip_line()`?
   while (!tok.is_terminator())
     tok.next();
   if (was_invoked_with_regular_control_character)
@@ -1581,6 +1585,7 @@ void right_justify() // .rj
     n = 1;
   else if (n < 0)
     n = 0;
+  // XXX: Why not `skip_line()`?
   while (!tok.is_terminator())
     tok.next();
   if (was_invoked_with_regular_control_character)
@@ -1698,6 +1703,7 @@ void indent() // .in
   }
   else
     temp = curenv->prev_indent;
+  // XXX: Why not `skip_line()`?
   while (!tok.is_terminator())
     tok.next();
   if (was_invoked_with_regular_control_character)
@@ -2758,6 +2764,7 @@ bool environment::is_empty()
 
 static void do_break_request(bool want_adjustment)
 {
+  // XXX: Why not `skip_line()`?
   while (!tok.is_terminator())
     tok.next();
   if (was_invoked_with_regular_control_character)
@@ -2841,6 +2848,7 @@ void title() // .tl
 		       curenv->total_post_vertical_spacing(),
 		       length_title);
   curenv->hyphen_line_count = 0;
+  // XXX: Why not `skip_line()`?
   tok.next();
 }
 
