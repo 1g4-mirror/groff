@@ -1,5 +1,13 @@
 2026-12-15  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	[groff]: Add unit and error path tests for `rj` request.
+
+	* src/roff/groff/tests/error-rj-request-given-bogus-argument.sh:
+	* src/roff/groff/tests/rj-request-works.sh: New files; do it.
+	* src/roff/groff/groff.am: Update `groff_TESTS` to run tests.
+
+2026-12-15  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/roff/troff/env.cpp (tab_stops::to_string): Refactor to
 	simplify.  Stop wrapping `delete` operation with null pointer
 	check.

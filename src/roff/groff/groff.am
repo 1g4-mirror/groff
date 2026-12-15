@@ -131,6 +131,7 @@ groff_TESTS = \
   src/roff/groff/tests/error-pi-request-given-empty-argument.sh \
   src/roff/groff/tests/error-pso-request-given-empty-argument.sh \
   src/roff/groff/tests/error-pstream-request-given-bogus-argument.sh \
+  src/roff/groff/tests/error-rj-request-given-bogus-argument.sh \
   src/roff/groff/tests/error-rm-request-given-bogus-argument.sh \
   src/roff/groff/tests/error-rn-request-given-bogus-arguments.sh \
   src/roff/groff/tests/error-rr-request-given-bogus-argument.sh \
@@ -190,6 +191,7 @@ groff_TESTS = \
   src/roff/groff/tests/regression_savannah_58337.sh \
   src/roff/groff/tests/regression_savannah_59202.sh \
   src/roff/groff/tests/rhw-request-works.sh \
+  src/roff/groff/tests/rj-request-works.sh \
   src/roff/groff/tests/rm-request-works.sh \
   src/roff/groff/tests/roman-format-register-interpolation-works.sh \
   src/roff/groff/tests/rr-request-works.sh \
