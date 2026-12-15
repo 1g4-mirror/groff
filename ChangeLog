@@ -1,3 +1,21 @@
+2026-12-15  G. Branden Robinson <g.branden.robinson@gmail.com>
+
+	* src/roff/troff/env.cpp (environment::add_italic_correction)
+	(environment::get_saved_line_length)
+	(environment::get_saved_indent)
+	(environment::get_prev_char)
+	(margin_character)
+	(environment::possibly_hyphenate_line)
+	(environment::do_break)
+	(tab_stops::distance_to_next_tab)
+	(tab_stops::tab_stops)
+	(tab_stops::operator=)
+	(trie::delete_trie_node)
+	(hyphen_trie::do_match)
+	(hyphen_trie::do_delete): Fix code style nit.  Explicitly
+	compare variable of pointer type to ISO C++98 null pointer
+	literal, instead of punning it down to a Boolean.
+
 2026-12-03  zhuofeng <zhuofeng85@gmail.com>
 
 	[groff,libgroff]: Handle unset PATH without crashing.  Fix a

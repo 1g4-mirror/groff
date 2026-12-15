@@ -533,7 +533,7 @@ void environment::add_italic_correction()
     if (tab_contents != 0 /* nullptr */)
       tab_contents = tab_contents->add_italic_correction(&tab_width);
   }
-  else if (line)
+  else if (line != 0 /* nullptr */)
     line = line->add_italic_correction(&width_total);
 }
 
@@ -1121,7 +1121,7 @@ hunits environment::get_line_length()
 
 hunits environment::get_saved_line_length()
 {
-  if (line)
+  if (line != 0 /* nullptr */)
     return target_text_length + saved_indent;
   else
     return line_length;
@@ -1182,7 +1182,7 @@ hunits environment::get_indent()
 
 hunits environment::get_saved_indent()
 {
-  if (line)
+  if (line != 0 /* nullptr */)
     return saved_indent;
   else if (have_temporary_indent)
     return temporary_indent;
@@ -1218,7 +1218,7 @@ node *environment::get_prev_char()
        nd != 0 /* nullptr */;
        nd = nd->next) {
     node *last = nd->last_char_node();
-    if (last)
+    if (last != 0 /* nullptr */)
       return last;
   }
   return 0 /* nullptr */;
@@ -1796,7 +1796,7 @@ void margin_character() // .mc
     // .mc \s+9\(br\s0 works.
     node *nd = curenv->make_char_node(ci);
     tok.next();
-    if (nd) {
+    if (nd != 0 /* nullptr */) {
       delete curenv->margin_character_node;
       curenv->margin_character_node = nd;
       curenv->margin_character_flags = environment::MC_ON
@@ -2334,7 +2334,7 @@ void environment::possibly_hyphenate_line(bool must_break_here)
 static node *node_list_reverse(node *nd)
 {
   node *res = 0 /* nullptr */;
-  while (nd) {
+  while (nd != 0 /* nullptr */) {
     node *tem = nd;
     nd = nd->next;
     tem->next = res;
@@ -2702,7 +2702,7 @@ void environment::do_break(bool want_forced_adjustment)
   }
   if (current_tab != TAB_NONE)
     wrap_up_tab();
-  if (line) {
+  if (line != 0 /* nullptr */) {
     // this is so that hyphenation works
     if (line->nspaces() == 0) {
       line = new space_node(H0, get_fill_color(), line);
@@ -2973,7 +2973,7 @@ tab_type tab_stops::distance_to_next_tab(hunits curpos,
   tab *tem;
   for (tem = initial_list; tem && tem->pos <= curpos; tem = tem->next)
     lastpos = tem->pos;
-  if (tem) {
+  if (tem != 0 /* nullptr */) {
     *distance = tem->pos - curpos;
     *nextpos  = tem->pos;
     return tem->type;
@@ -2985,7 +2985,7 @@ tab_type tab_stops::distance_to_next_tab(hunits curpos,
     for (tem = repeated_list; tem && tem->pos + base <= curpos;
 	 tem = tem->next)
       lastpos = tem->pos;
-    if (tem) {
+    if (tem != 0 /* nullptr */) {
       *distance = tem->pos + base - curpos;
       *nextpos  = tem->pos + base;
       return tem->type;
@@ -3071,14 +3071,14 @@ tab_stops::tab_stops(const tab_stops &ts)
 {
   tab **p = &initial_list;
   tab *t = ts.initial_list;
-  while (t) {
+  while (t != 0 /* nullptr */) {
     *p = new tab(t->pos, t->type);
     t = t->next;
     p = &(*p)->next;
   }
   p = &repeated_list;
   t = ts.repeated_list;
-  while (t) {
+  while (t != 0 /* nullptr */) {
     *p = new tab(t->pos, t->type);
     t = t->next;
     p = &(*p)->next;
@@ -3114,14 +3114,14 @@ void tab_stops::operator=(const tab_stops &ts)
   clear();
   tab **p = &initial_list;
   tab *t = ts.initial_list;
-  while (t) {
+  while (t != 0 /* nullptr */) {
     *p = new tab(t->pos, t->type);
     t = t->next;
     p = &(*p)->next;
   }
   p = &repeated_list;
   t = ts.repeated_list;
-  while (t) {
+  while (t != 0 /* nullptr */) {
     *p = new tab(t->pos, t->type);
     t = t->next;
     p = &(*p)->next;
@@ -4348,7 +4348,7 @@ void trie::clear()
 
 void trie::delete_trie_node(trie_node *p)
 {
-  if (p) {
+  if (p != 0 /* nullptr */) {
     delete_trie_node(p->down);
     delete_trie_node(p->right);
     if (p->val)
@@ -4462,7 +4462,7 @@ inline int max(int m, int n)
 void hyphen_trie::do_match(int i, void *v)
 {
   operation *op = static_cast<operation *>(v);
-  while (op != 0) {
+  while (op != 0 /* nullptr */) {
     h[i - op->distance] = max(h[i - op->distance], op->num);
     op = op->next;
   }
@@ -4471,7 +4471,7 @@ void hyphen_trie::do_match(int i, void *v)
 void hyphen_trie::do_delete(void *v)
 {
   operation *op = static_cast<operation *>(v);
-  while (op) {
+  while (op != 0 /* nullptr */) {
     operation *tem = op;
     op = tem->next;
     delete tem;
