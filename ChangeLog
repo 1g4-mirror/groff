@@ -1,5 +1,16 @@
 2026-12-15  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/roff/troff/env.cpp (environment::set_input_line_position)
+	(environment::get_text_length)
+	(environment::newline)
+	(environment::possibly_hyphenate_line)
+	(tab_stops::to_string)
+	(sptoa):
+	(max): Fix code style nit.  Parenthesize formally complex
+	expressions.
+
+2026-12-15  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/roff/troff/env.cpp (environment::add_italic_correction)
 	(environment::get_saved_line_length)
 	(environment::get_saved_indent)

@@ -1109,7 +1109,7 @@ hunits environment::get_input_line_position()
 
 void environment::set_input_line_position(hunits n)
 {
-  input_line_start = line == 0 /* nullptr */ ? -n : width_total - n;
+  input_line_start = (line == 0 /* nullptr */) ? -n : width_total - n;
   if (current_tab != TAB_NONE)
     input_line_start += tab_width;
 }
@@ -1262,7 +1262,7 @@ vunits environment::get_prev_char_depth()
 
 hunits environment::get_text_length()
 {
-  hunits n = line == 0 /* nullptr */ ? H0 : width_total;
+  hunits n = (line == 0 /* nullptr */) ? H0 : width_total;
   if (current_tab != TAB_NONE)
     n += tab_width;
   return n;
@@ -2020,7 +2020,7 @@ void environment::newline()
     to_be_output_width = width_total;
     line = 0 /* nullptr */;
   }
-  input_line_start = line == 0 /* nullptr */ ? H0 : width_total;
+  input_line_start = (line == 0 /* nullptr */) ? H0 : width_total;
   if (to_be_output) {
     if (is_writing_html && !is_filling) {
       curdiv->modified_tag.incl(MTSM_EOL);
@@ -2317,10 +2317,10 @@ void environment::possibly_hyphenate_line(bool must_break_here)
 	   && (curdiv->distance_to_next_trap()
 	       <= vertical_spacing + total_post_vertical_spacing()))
       && i >= (4
-	       - (hyphenation_mode & HYPHEN_FIRST_CHAR ? 1 : 0)
-	       - (hyphenation_mode & HYPHEN_LAST_CHAR ? 1 : 0)
-	       + (hyphenation_mode & HYPHEN_NOT_FIRST_CHARS ? 1 : 0)
-	       + (hyphenation_mode & HYPHEN_NOT_LAST_CHARS ? 1 : 0)))
+	       - ((hyphenation_mode & HYPHEN_FIRST_CHAR) ? 1 : 0)
+	       - ((hyphenation_mode & HYPHEN_LAST_CHAR) ? 1 : 0)
+	       + ((hyphenation_mode & HYPHEN_NOT_FIRST_CHARS) ? 1 : 0)
+	       + ((hyphenation_mode & HYPHEN_NOT_LAST_CHARS) ? 1 : 0)))
     hyphenate(sl, hyphenation_mode);
   while (forward != 0 /* nullptr */) {
     node *tem1 = forward;
@@ -3010,7 +3010,7 @@ const char *tab_stops::to_string()
     ++count;
   // (10 for digits + 1 for u + 1 for 'C' or 'R') + 2 for ' &' + 1 for '\0'
   int need = count*12 + 3;
-  if (buf == 0 || need > buf_size) {
+  if ((buf == 0 /* nullptr */) || (need > buf_size)) {
     if (buf)
       delete[] buf;
     buf_size = need;
@@ -3610,7 +3610,7 @@ static const char *sptoa(int sp)
     power5++;
   }
   if (n == 1) {
-    int decimal_point = power5 > power2 ? power5 : power2;
+    int decimal_point = (power5 > power2) ? power5 : power2;
     if (decimal_point <= 10) {
       int factor = 1;
       int t;
@@ -4456,7 +4456,7 @@ void hyphen_trie::hyphenate(const char *word, int len, int *hyphens)
 
 inline int max(int m, int n)
 {
-  return m > n ? m : n;
+  return (m > n) ? m : n;
 }
 
 void hyphen_trie::do_match(int i, void *v)
