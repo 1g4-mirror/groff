@@ -46,6 +46,6 @@ echo "$output" | grep -q "arg 2=foo" || wail
 
 echo "checking that 'shift' with bogus argument throws error" >&2
 error=$(printf '.shift A\n' | "$groff" -z 2>&1 > /dev/null)
-echo "$error" | grep -q "error:"
+echo "$error" | grep -q "error:" || wail
 
 # vim:set autoindent expandtab shiftwidth=4 tabstop=4 textwidth=72:
