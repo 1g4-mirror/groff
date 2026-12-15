@@ -1,5 +1,16 @@
 2026-12-15  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/roff/troff/env.cpp (right_justify): Rewrite `rj` request
+	handler.  Perform no operation if argument is invalid.  Throw
+	warning in category "range" if argument is a negative integer.
+
+	* src/roff/groff/tests/error-rj-request-given-bogus-argument.sh:
+	Enable check for nilpotence of request with bogus argument.
+
+	Fixes <https://savannah.gnu.org/bugs/?69040>.
+
+2026-12-15  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	[groff]: Add unit and error path tests for `rj` request.
 
 	* src/roff/groff/tests/error-rj-request-given-bogus-argument.sh:

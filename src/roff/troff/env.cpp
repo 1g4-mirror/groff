@@ -1580,11 +1580,18 @@ void center() // .ce
 
 void right_justify() // .rj
 {
-  int n;
-  if (!input_has_pending_argument() || !read_integer(&n))
+  int n = -1; // invalid
+  if (!input_has_pending_argument())
     n = 1;
-  else if (n < 0)
-    n = 0;
+  else
+    if (read_integer(&n) && (n < 0))
+      warning(WARN_RANGE, "count of productive input lines"
+			  " to be right-aligned"
+			  " must be non-negative");
+  if (n < 0) {
+    skip_line();
+    return;
+  }
   // XXX: Why not `skip_line()`?
   while (!tok.is_terminator())
     tok.next();

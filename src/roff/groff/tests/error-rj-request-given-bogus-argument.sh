@@ -34,9 +34,9 @@ foo
 output=$(printf '%s\n' "$input" | "$groff" -a)
 echo "$output"
 
-#echo "checking that 'rj' with bogus argument performs no operation" \
-#    >&2
-#echo "$output" | grep -qx "foo" || wail
+echo "checking that 'rj' with bogus argument performs no operation" \
+    >&2
+echo "$output" | grep -qx "foo" || wail
 
 echo "checking that 'rj' with bogus argument throws error" >&2
 error=$(printf '%s\n' "$input" | "$groff" -z 2>&1)

@@ -27,8 +27,8 @@ troff
    invalid argument.  This change is inconsistent with AT&T troff but
    more consistent with general *roff syntax.
 
-*  The `cp` and `shift` requests no longer perform an operation if given
-   an invalid argument.
+*  The `cp`, `rj`, and `shift` requests no longer perform an operation
+   if given an invalid argument.
 
 *  A new read-only register `.sv` reports the amount of vertical space
    saved by the most recent `sv` request, if it has not yet been output
