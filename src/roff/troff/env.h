@@ -398,7 +398,7 @@ public:
   friend void adjust();
   friend void no_adjust();
   friend void center();
-  friend void right_justify();
+  friend void right_alignment_request();
   friend void vertical_spacing();
   friend void post_vertical_spacing();
   friend void line_spacing();

@@ -1578,7 +1578,7 @@ void center() // .ce
   tok.next();
 }
 
-void right_justify() // .rj
+void right_alignment_request() // .rj
 {
   int n = -1; // invalid
   if (!input_has_pending_argument())
@@ -4779,7 +4779,7 @@ void init_env_requests()
   init_request("pline", print_pending_output_line_request);
   init_request("ps", point_size);
   init_request("pvs", post_vertical_spacing);
-  init_request("rj", right_justify);
+  init_request("rj", right_alignment_request);
   init_request("sizes", override_available_type_sizes_request);
   init_request("ss", space_size);
   init_request("ta", configure_tab_stops_request);

@@ -1,5 +1,13 @@
 2026-12-15  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/roff/troff/env.cpp: Trivially refactor.
+	(right_justify): Rename this...
+	(right_alignment_request): ...to this.
+	* src/roff/troff/env.h (class environment): Update to declare
+	new name as `friend` function.
+
+2026-12-15  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/roff/troff/env.cpp (right_justify): Rewrite `rj` request
 	handler.  Perform no operation if argument is invalid.  Throw
 	warning in category "range" if argument is a negative integer.
