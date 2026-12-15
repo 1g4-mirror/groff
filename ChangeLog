@@ -3,6 +3,14 @@
 	* src/roff/troff/env.cpp (environment::set_input_line_position)
 	(environment::get_text_length)
 	(environment::newline)
+	(tab_stops::to_string): Fix code style nit.  Arrange equality
+	comparisons to avoid inadvertent assignment to lvalue.
+
+2026-12-15  G. Branden Robinson <g.branden.robinson@gmail.com>
+
+	* src/roff/troff/env.cpp (environment::set_input_line_position)
+	(environment::get_text_length)
+	(environment::newline)
 	(environment::possibly_hyphenate_line)
 	(tab_stops::to_string)
 	(sptoa):

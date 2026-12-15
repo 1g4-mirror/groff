@@ -1109,7 +1109,7 @@ hunits environment::get_input_line_position()
 
 void environment::set_input_line_position(hunits n)
 {
-  input_line_start = (line == 0 /* nullptr */) ? -n : width_total - n;
+  input_line_start = (0 /* nullptr */ == line) ? -n : width_total - n;
   if (current_tab != TAB_NONE)
     input_line_start += tab_width;
 }
@@ -1262,7 +1262,7 @@ vunits environment::get_prev_char_depth()
 
 hunits environment::get_text_length()
 {
-  hunits n = (line == 0 /* nullptr */) ? H0 : width_total;
+  hunits n = (0 /* nullptr */ == line) ? H0 : width_total;
   if (current_tab != TAB_NONE)
     n += tab_width;
   return n;
@@ -2020,7 +2020,7 @@ void environment::newline()
     to_be_output_width = width_total;
     line = 0 /* nullptr */;
   }
-  input_line_start = (line == 0 /* nullptr */) ? H0 : width_total;
+  input_line_start = (0 /* nullptr */ == line) ? H0 : width_total;
   if (to_be_output) {
     if (is_writing_html && !is_filling) {
       curdiv->modified_tag.incl(MTSM_EOL);
@@ -3010,7 +3010,7 @@ const char *tab_stops::to_string()
     ++count;
   // (10 for digits + 1 for u + 1 for 'C' or 'R') + 2 for ' &' + 1 for '\0'
   int need = count*12 + 3;
-  if ((buf == 0 /* nullptr */) || (need > buf_size)) {
+  if ((0 /* nullptr */ == buf) || (need > buf_size)) {
     if (buf)
       delete[] buf;
     buf_size = need;
