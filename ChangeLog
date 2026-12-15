@@ -1,5 +1,11 @@
 2026-12-15  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/roff/troff/env.cpp (tab_stops::to_string): Refactor to
+	simplify.  Stop wrapping `delete` operation with null pointer
+	check.
+
+2026-12-15  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/roff/troff/env.cpp (environment::set_input_line_position)
 	(environment::get_text_length)
 	(environment::newline)

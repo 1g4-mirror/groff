@@ -3011,8 +3011,7 @@ const char *tab_stops::to_string()
   // (10 for digits + 1 for u + 1 for 'C' or 'R') + 2 for ' &' + 1 for '\0'
   int need = count*12 + 3;
   if ((0 /* nullptr */ == buf) || (need > buf_size)) {
-    if (buf)
-      delete[] buf;
+    delete[] buf;
     buf_size = need;
     buf = new char[buf_size]; // C++03: new char[buf_size]();
     (void) memset(buf, 0, buf_size * sizeof(char));
