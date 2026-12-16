@@ -1,5 +1,21 @@
 2026-12-16  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/roff/troff/mtsm.cpp (mtsm::inherit): Restore logic
+	dropped by me in commit 2cfc5ddeec, 2024-06-20, a brute-force
+	fix to broken man page rendering that the first part of this bug
+	made redundant.  Unfortunately this change doesn't itself fix
+	anything, not even a regression caused by that same commit.  The
+	code is reachable and executable but I think it's ultimately
+	nilpotent.  I'm wondering if the expiration of the
+	input-trap-like-thing implemented by the `ce` and `rj` requests
+	{`ul` too} fails to notify MTSM, but that's pure speculation.
+
+	Fixes <https://savannah.gnu.org/bugs/?69053> (2/2) in the sense
+	that it puts things back closer to the way I found them before
+	commit 2cfc5ddeec.
+
+2026-12-16  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	[groff]: Regression-test Savannah #69053 (2/2).
 
 	* src/roff/groff/tests/mtsm-centers-and-right-aligns.sh: New
