@@ -1,5 +1,15 @@
 2026-12-16  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/devices/grohtml/post-html.cpp (html_printer::do_center):
+	Check centering status after updating it by calling
+	`do_check_center()`.
+
+	Fixes <https://savannah.gnu.org/bugs/?69065> (1/3).  Problem
+	appears to date back to commit 98303b5dd2, 2004-10-12, and
+	possibly earlier.
+
+2026-12-16  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/roff/troff/env.cpp (environment::newline): When the
 	centered or right-alignment counters expire, instruct MTSM to
 	clear its "CE" or "RJ" state, respectively.

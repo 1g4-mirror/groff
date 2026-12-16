@@ -2614,6 +2614,7 @@ void html_printer::do_center (char *arg)
     return;
   next_center = atoi(arg);
   seen_center = true;
+  do_check_center();
 }
 
 /*
