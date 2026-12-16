@@ -2632,6 +2632,8 @@ void html_printer::do_right (char *arg)
   if (0 /* nullptr */ == arg)
     return;
   next_right = atoi(arg);
+  if (next_right == end_right)
+    return;
   seen_right = true;
   do_check_right();
 }

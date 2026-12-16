@@ -1,5 +1,20 @@
 2026-12-16  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/devices/grohtml/post-html.cpp (html_printer::do_right):
+	Return early if an `.rj` tag directs the same amount of
+	forthcoming productive input lines to gather as were already
+	prepared for, avoiding a call to `do_check_right()` that
+	spuriously breaks the line.  Why the same problem doesn't happen
+	for `.ce`, I'm not sure.  Fixing MTSM in GNU troff to stop
+	emitting redundant "tags" is a separate problem.
+
+	* src/roff/groff/groff.am: Drop "src/roff/groff/tests/\
+	mtsm-centers-and-right-aligns.sh" from `groff_XFAIL_TESTS`.
+
+	Fixes <https://savannah.gnu.org/bugs/?69065> (3/3).
+
+2026-12-16  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/devices/grohtml/post-html.cpp: Handle `.rj` tags generated
 	by GNU troff analogously to our handling of `.ce` tags.
 	(class html_printer): Add `end_right`, `seen_right`, and
