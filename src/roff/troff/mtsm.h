@@ -109,6 +109,7 @@ struct statem {
   void add_tag(units_value_state, hunits);
   void add_tag(string_value_state, string);
   void sub_tag_ce();
+  void sub_tag_rj();
   void add_tag_if_unknown(int_value_state, int);
   void add_tag_ta();
   void display_state();

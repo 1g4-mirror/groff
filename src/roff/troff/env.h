@@ -237,10 +237,11 @@ class environment {
 				hunits * /* leftpos */);
   void start_line();
   void output_line(node * /* nd */, hunits /* width */,
-		   bool /* was_centered */);
+		   bool /* was_centered */,
+		   bool /* was_right_aligned */);
   void output(node * /* nd */, bool /* suppress_filling */,
 	      vunits /* vs */, vunits /* post_vs */, hunits /* width */,
-	      bool /* was_centered */);
+	      bool /* was_centered */, bool /* was_right_aligned */);
   void output_title(node * /* nd */, bool /* suppress_filling */,
 		    vunits /* vs */, vunits /* post_vs */,
 		    hunits /* width */);
@@ -389,6 +390,7 @@ public:
   const char *get_requested_point_size_string();
   void output_pending_lines();
   void construct_format_state(node * /* nd */, bool /* was_centered */,
+			      bool /* was_right_aligned */,
 			      int /* fill */);
   void construct_new_line_state(node *n);
   void dump_troff_state();

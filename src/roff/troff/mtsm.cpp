@@ -282,6 +282,11 @@ void statem::sub_tag_ce()
   int_values[MTSM_CE].unset();
 }
 
+void statem::sub_tag_rj()
+{
+  int_values[MTSM_RJ].unset();
+}
+
 /*
  *  add_tag_ta - add the tab settings to the minimum troff state machine
  */

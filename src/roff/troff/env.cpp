@@ -110,6 +110,7 @@ class pending_output_line {
   node *nd;
   bool suppress_filling;
   bool was_centered;
+  bool was_right_aligned;
   vunits vs;
   vunits post_vs;
   hunits width;
@@ -119,7 +120,7 @@ class pending_output_line {
 public:
   pending_output_line *next;
 
-  pending_output_line(node *, bool, vunits, vunits, hunits, bool,
+  pending_output_line(node *, bool, vunits, vunits, hunits, bool, bool,
 		      pending_output_line * = 0 /* nullptr */);
   ~pending_output_line();
   bool output();
@@ -133,9 +134,10 @@ public:
 
 pending_output_line::pending_output_line(node *nod, bool nf, vunits v,
 					 vunits pv, hunits w, bool ce,
+					 bool rj,
 					 pending_output_line *p)
-: nd(nod), suppress_filling(nf), was_centered(ce), vs(v), post_vs(pv),
-  width(w),
+: nd(nod), suppress_filling(nf), was_centered(ce),
+  was_right_aligned(rj), vs(v), post_vs(pv), width(w),
 #ifdef WIDOW_CONTROL
   is_last_line(false),
 #endif /* WIDOW_CONTROL */
@@ -161,7 +163,8 @@ bool pending_output_line::output()
     }
   }
 #endif
-  curenv->construct_format_state(nd, was_centered, !suppress_filling);
+  curenv->construct_format_state(nd, was_centered, was_right_aligned,
+				 !suppress_filling);
   curdiv->output(nd, suppress_filling, vs, post_vs, width);
   nd = 0 /* nullptr */;
   return true;
@@ -169,7 +172,8 @@ bool pending_output_line::output()
 
 void environment::output(node *nd, bool suppress_filling,
 			 vunits vs, vunits post_vs,
-			 hunits width, bool was_centered)
+			 hunits width, bool was_centered,
+			 bool was_right_aligned)
 {
 #ifdef WIDOW_CONTROL
   while (pending_lines != 0 /* nullptr */) {
@@ -190,7 +194,8 @@ void environment::output(node *nd, bool suppress_filling,
       && (!want_widow_control || suppress_filling)
 #endif /* WIDOW_CONTROL */
       ) {
-    curenv->construct_format_state(nd, was_centered, !suppress_filling);
+    curenv->construct_format_state(nd, was_centered, was_right_aligned,
+				   !suppress_filling);
     curdiv->output(nd, suppress_filling, vs, post_vs, width);
   }
   else {
@@ -198,7 +203,8 @@ void environment::output(node *nd, bool suppress_filling,
     for (p = &pending_lines; *p; p = &(*p)->next)
       ;
     *p = new pending_output_line(nd, suppress_filling, vs, post_vs,
-				 width, was_centered);
+				 width, was_centered,
+				 was_right_aligned);
   }
 }
 
@@ -1975,6 +1981,7 @@ void environment::interrupt()
 void environment::newline()
 {
   bool was_centered = false;
+  bool was_right_aligned = false;
   if (underlined_line_count > 0) {
     if (--underlined_line_count == 0) {
       prev_fontno = fontno;
@@ -2027,6 +2034,7 @@ void environment::newline()
     if (x > H0)
       saved_indent += x;
     to_be_output = line;
+    was_right_aligned = true;
     to_be_output_width = width_total;
     line = 0 /* nullptr */;
   }
@@ -2047,7 +2055,8 @@ void environment::newline()
 	seen_eol = true;
     }
 
-    output_line(to_be_output, to_be_output_width, was_centered);
+    output_line(to_be_output, to_be_output_width, was_centered,
+		was_right_aligned);
     hyphen_line_count = 0;
   }
   if (input_trap_count > 0) {
@@ -2059,7 +2068,8 @@ void environment::newline()
   }
 }
 
-void environment::output_line(node *nd, hunits width, bool was_centered)
+void environment::output_line(node *nd, hunits width, bool was_centered,
+			      bool was_right_aligned)
 {
   prev_text_length = width;
   if (margin_character_flags > 0U) {
@@ -2122,7 +2132,8 @@ void environment::output_line(node *nd, hunits width, bool was_centered)
     ++next_line_number;
   }
   output(nn, !is_filling, vertical_spacing,
-	 total_post_vertical_spacing(), width, was_centered);
+	 total_post_vertical_spacing(), width, was_centered,
+	 was_right_aligned);
 }
 
 void environment::start_line()
@@ -2405,6 +2416,7 @@ void environment::possibly_break_line(bool must_break_here,
 				      bool must_adjust)
 {
   bool was_centered = (centered_line_count > 0);
+  bool was_right_aligned = (right_aligned_line_count > 0);
   if (!is_filling || (current_tab != TAB_NONE) || has_current_field
       || is_dummy_env)
     return;
@@ -2466,6 +2478,7 @@ void environment::possibly_break_line(bool must_break_here,
       break;
     case ADJUST_RIGHT:
       saved_indent += space_deficit;
+      was_right_aligned = true;
       break;
     case ADJUST_LEFT:
     case ADJUST_CENTER - 1:
@@ -2513,7 +2526,7 @@ void environment::possibly_break_line(bool must_break_here,
     }
     // Do output_line() here so that line will be 0 iff the
     // the environment will be empty.
-    output_line(pre, output_width, was_centered);
+    output_line(pre, output_width, was_centered, was_right_aligned);
     while (to_be_discarded != 0 /* nullptr */) {
       tem = to_be_discarded;
       to_be_discarded = to_be_discarded->next;
@@ -2633,7 +2646,6 @@ statem *environment::construct_state(bool has_only_eol)
       s->add_tag(MTSM_IN, indent);
       s->add_tag(MTSM_LL, line_length);
       s->add_tag(MTSM_PO, topdiv->get_page_offset().to_units());
-      s->add_tag(MTSM_RJ, right_aligned_line_count);
       if (have_temporary_indent)
 	s->add_tag(MTSM_TI, temporary_indent);
       s->add_tag_ta();
@@ -2644,10 +2656,8 @@ statem *environment::construct_state(bool has_only_eol)
       seen_break = false;
       seen_space = false;
     }
-    if (seen_eol) {
+    if (seen_eol)
       s->add_tag(MTSM_EOL);
-      s->add_tag(MTSM_CE, centered_line_count);
-    }
     seen_eol = false;
     return s;
   }
@@ -2656,6 +2666,7 @@ statem *environment::construct_state(bool has_only_eol)
 }
 
 void environment::construct_format_state(node *nd, bool was_centered,
+					 bool was_right_aligned,
 					 int filling)
 {
   if (is_writing_html) {
@@ -2674,11 +2685,16 @@ void environment::construct_format_state(node *nd, bool was_centered,
       nd->state->add_tag(MTSM_CE, centered_line_count + 1);
     else
       nd->state->add_tag_if_unknown(MTSM_CE, 0);
+    if (was_right_aligned)
+      nd->state->add_tag(MTSM_RJ, right_aligned_line_count + 1);
+    else
+      nd->state->add_tag_if_unknown(MTSM_RJ, 0);
     nd->state->add_tag_if_unknown(MTSM_FI, filling);
     nd = nd->next;
     while (nd != 0 /* nullptr */) {
       if (nd->state != 0 /* nullptr */) {
 	nd->state->sub_tag_ce();
+	nd->state->sub_tag_rj();
 	nd->state->add_tag_if_unknown(MTSM_FI, filling);
       }
       nd = nd->next;
@@ -2713,6 +2729,7 @@ extern bool have_global_diverted_space;
 void environment::do_break(bool want_forced_adjustment)
 {
   bool was_centered = false;
+  bool was_right_aligned = false;
   if ((curdiv == topdiv) && (topdiv->before_first_page_status > 0)) {
     topdiv->begin_page();
     return;
@@ -2746,6 +2763,7 @@ void environment::do_break(bool want_forced_adjustment)
 	break;
       case ADJUST_RIGHT:
 	saved_indent += target_text_length - width_total;
+	was_right_aligned = true;
 	break;
       }
     }
@@ -2753,7 +2771,7 @@ void environment::do_break(bool want_forced_adjustment)
       curenv->dump_pending_nodes();
     node *tem = line;
     line = 0 /* nullptr */;
-    output_line(tem, width_total, was_centered);
+    output_line(tem, width_total, was_centered, was_right_aligned);
     hyphen_line_count = 0;
   }
   was_previous_line_interrupted = 0;

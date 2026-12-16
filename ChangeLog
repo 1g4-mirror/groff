@@ -1,5 +1,48 @@
 2026-12-16  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	[troff]: Improve parity of `ce` and `rj` handling, particularly
+	with respect to MTSM manipulations.
+
+	* src/roff/troff/env.h (class environment): Declare member
+	variable `was_right_aligned`, complementing existing
+	`was_centered`.  Also add this as a parameter to member
+	functions `output()` and `construct_format_state()`.
+	* src/roff/troff/env.cpp (class pending_output_line): Add member
+	variable `was_right_aligned`, complementing existing
+	`was_centered`.  Also add this as a parameter to constructor.
+	(pending_output_line::pending_output_line): Update constructor
+	definition accordingly.  Update call of
+	`construct_format_state()`.
+	(environment::output): Update definition accordingly.  Update
+	call of `construct_format_state()`.  Update call of
+	`pending_output_line` constructor.
+	(environment::newline): Add new local variable
+	`was_right_aligned`, complementing existing `was_centered`.
+	Set it `true` when the `right_aligned_line_count` is greater
+	than zero, as is done with `was_centered` when
+	`centered_line_count` is greater than zero.  Update call of
+	`output_line()`.
+	(environment::output_line): Update definition accordingly.
+	Update call of `output()`.
+	(environment::possibly_break_line): Set `was_right_aligned` true
+	if the alignment/adjustment mode is `ADJUST_RIGHT`.  Update call
+	of `output_line()`.
+	(environment::construct_state): Drop addition of `MTSM_RJ` tag.
+	Drop addition of `MTSM_CE` tag if `seen_eol` is true.
+	(environment::construct_format_state): Update definition
+	accordingly.  If `was_right_aligned` is true, add a `MTSM_RJ`
+	tag, otherwise "add the tag if its state is unknown".  Apply
+	`sub_tag_rj()` (see below) alongside `sub_tag_ce()`.
+	(environment::do_break): Add new local variable
+	`was_right_aligned`, complementing existing `was_centered`.
+	Update call of `output_line()`.
+	* src/roff/troff/mtsm.h (struct statem): Declare member function
+	`sub_tag_rj()` to complement existing `sub_tag_ce()`.
+	* src/roff/troff/mtsm.cpp (struct statem): Define member
+	function `sub_tag_rj()` to complement existing `sub_tag_ce()`.
+
+2026-12-16  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/devices/grohtml/post-html.cpp (html_printer::do_center):
 	Add similar guard as just done for `html_printer::do_right()`
 	even though it doesn't seem strictly necessary.  I see some
