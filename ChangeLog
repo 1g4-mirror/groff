@@ -1,5 +1,28 @@
 2026-12-16  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/devices/grohtml/post-html.cpp: Handle `.rj` tags generated
+	by GNU troff analogously to our handling of `.ce` tags.
+	(class html_printer): Add `end_right`, `seen_right`, and
+	`next_right` member variables.  Add `do_right()` and
+	`do_check_right()` member functions.
+	(html_printer::html_printer): Assign values to them in
+	constructor's initializer list.
+	(html_printer::do_right): New function reads an "argument" to
+	the '.rj' tag counting the number of productive input lines to
+	GNU troff.  Set `seen_right` to `true` and call
+	`do_check_right()`.
+	(html_printer::do_check_right): New function interprets the tag
+	in the context of the `current_paragraph` (HTML element `P`) and
+	emits appropriately composed HTML, again analogously to
+	`do_check_center()`.
+	(html_printer::troff_tag): Recognize a tag value of ".rj" and
+	wire it up to `do_right()`.
+
+	Fixes <https://savannah.gnu.org/bugs/?69065> (2/3).  Problem
+	dates back to grohtml's birth in groff 1.12 (December 1999).
+
+2026-12-16  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/devices/grohtml/post-html.cpp (html_printer::do_center):
 	Check centering status after updating it by calling
 	`do_check_center()`.

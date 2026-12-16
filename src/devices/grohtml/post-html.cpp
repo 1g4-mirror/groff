@@ -2245,6 +2245,7 @@ class html_printer : public printer {
   html_indent         *indent;
   html_table          *table;
   int                  end_center;
+  int                  end_right;
   int                  end_tempindent;
   TAG_ALIGNMENT        next_tag;
   int                  fill_on;
@@ -2266,6 +2267,8 @@ class html_printer : public printer {
   int                  next_linelength;
   int                  seen_center;
   int                  next_center;
+  int                  seen_right;
+  int                  next_right;
   int                  seen_space;
   int                  seen_break;
   int                  current_column;
@@ -2301,7 +2304,9 @@ class html_printer : public printer {
 			       int /* to */);
   void  do_font               (text_glob * /* g */);
   void  do_center             (char * /* arg */);
+  void  do_right              (char * /* arg */);
   void  do_check_center       (void);
+  void  do_check_right        (void);
   void  do_break              (void);
   void  do_space              (char * /* arg */);
   void  do_eol                (void);
@@ -2615,6 +2620,20 @@ void html_printer::do_center (char *arg)
   next_center = atoi(arg);
   seen_center = true;
   do_check_center();
+}
+
+/*
+ *  do_right - handle the .rj request from troff.
+ */
+
+void html_printer::do_right (char *arg)
+{
+  assert(arg != 0 /* nullptr */);
+  if (0 /* nullptr */ == arg)
+    return;
+  next_right = atoi(arg);
+  seen_right = true;
+  do_check_right();
 }
 
 /*
@@ -3326,6 +3345,64 @@ void html_printer::do_check_center(void)
 }
 
 /*
+ *  do_check_right - checks to see whether we have seen an '.rj' tag
+ *                   during the previous line.
+ */
+
+void html_printer::do_check_right(void)
+{
+  if (seen_right) {
+    seen_right = false;
+    if (next_right > 0) {
+      if (0 == end_right) {
+	// TODO: boolify
+	int space = current_paragraph->retrieve_para_space()
+		    || seen_space;
+	current_paragraph->done_para();
+	suppress_sub_sup = true;
+	if (html4 == dialect)
+	  current_paragraph->do_para("align=\"right\"", space);
+	else
+	  current_paragraph->do_para("class=\"right\"", space);
+      } else
+	if ((strcmp("align=\"right\"",
+		    current_paragraph->get_alignment()) != 0)
+	    && (strcmp("class=\"right\"",
+		       current_paragraph->get_alignment()) != 0)) {
+	  /*
+	   *  different alignment, so shutdown paragraph and open
+	   *  a new one.
+	   */
+	  // TODO: boolify
+	  int space = current_paragraph->retrieve_para_space()
+		      || seen_space;
+	  current_paragraph->done_para();
+	  suppress_sub_sup = true;
+	  if (html4 == dialect)
+	    current_paragraph->do_para("align=\"right\"", space);
+	  else
+	    current_paragraph->do_para("class=\"right\"", space);
+	} else
+	   // same alignment; if we have emitted text, issue a break.
+	  if (current_paragraph->emitted_text())
+	    current_paragraph->do_break();
+    } else
+      /*
+       *  next_right == 0
+       */
+      if (end_right > 0) {
+	// TODO: boolify
+	seen_space = seen_space
+		     || current_paragraph->retrieve_para_space();
+	current_paragraph->done_para();
+	suppress_sub_sup = true;
+	current_paragraph->do_para("", seen_space);
+      }
+    end_right = next_right;
+  }
+}
+
+/*
  *  do_eol_ce - handle end of line specifically for a .ce
  */
 
@@ -3639,6 +3716,10 @@ void html_printer::troff_tag (text_glob *g)
     char *a = t+3;
     suppress_sub_sup = true;
     do_center(a);
+  } else if (strncmp(t, ".rj", 3) == 0) {
+    char *a = t+3;
+    suppress_sub_sup = true;
+    do_right(a);
   } else if (g->is_tl()) {
     suppress_sub_sup = true;
     title.with_h1 = true;
@@ -4798,6 +4879,7 @@ html_printer::html_printer()
   indent(0),
   table(0),
   end_center(0),
+  end_right(0),
   end_tempindent(0),
   next_tag(INLINE),
   fill_on(true),
@@ -4818,6 +4900,8 @@ html_printer::html_printer()
   next_linelength(0),
   seen_center(false),
   next_center(0),
+  seen_right(false),
+  next_right(0),
   seen_space(0),
   seen_break(0),
   current_column(0),
