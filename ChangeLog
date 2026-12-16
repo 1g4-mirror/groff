@@ -1,5 +1,16 @@
 2026-12-16  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/roff/troff/mtsm.cpp (mtsm::inherit): Copy the top of the
+	mini-troff state machine ("MTSM") stack by reference, not by
+	value, so that we can effectively mutate it.  We need this so
+	that we don't wrongly preserve a detected explicit `br` request
+	to subsequent non-explicit breaks inside a diversion.
+
+	Fixes <https://savannah.gnu.org/bugs/?69053> (1/2).  Problem
+	introduced by me in commit b551374275, 2024-06-19.
+
+2026-12-16  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	[groff]: Regression-test Savannah #69053 (1/2).
 
 	* src/roff/groff/tests/\

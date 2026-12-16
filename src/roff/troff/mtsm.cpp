@@ -411,7 +411,7 @@ void mtsm::pop_state()
 void mtsm::inherit(statem *s, int reset_bool)
 {
   if (!stack.empty()) {
-    statem top = stack.top();
+    statem &top = stack.top();
     if (s->units_values[MTSM_IN].is_known
 	&& top.units_values[MTSM_IN].is_known)
       s->units_values[MTSM_IN].value += top.units_values[MTSM_IN].value;
