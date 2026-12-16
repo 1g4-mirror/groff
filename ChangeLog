@@ -1,5 +1,17 @@
 2026-12-16  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	[groff]: Regression-test Savannah #69053 (2/2).
+
+	* src/roff/groff/tests/mtsm-centers-and-right-aligns.sh: New
+	file; do it.
+	* src/roff/groff/groff.am: Update `groff_TESTS` to run test.
+	Also add it to `groff_XFAIL_TESTS` because the test is known to
+	fail.  That's bad news, but it's also old news: no version of
+	groff going back to 1.22.3 or earlier correctly translated this
+	sort of input to HTML.
+
+2026-12-16  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/roff/troff/mtsm.cpp (mtsm::inherit): Copy the top of the
 	mini-troff state machine ("MTSM") stack by reference, not by
 	value, so that we can effectively mutate it.  We need this so
