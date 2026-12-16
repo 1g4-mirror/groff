@@ -1,5 +1,11 @@
 2026-12-16  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/roff/troff/env.cpp (environment::newline): When the
+	centered or right-alignment counters expire, instruct MTSM to
+	clear its "CE" or "RJ" state, respectively.
+
+2026-12-16  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/roff/troff/mtsm.cpp (mtsm::inherit): Restore logic
 	dropped by me in commit 2cfc5ddeec, 2024-06-20, a brute-force
 	fix to broken man page rendering that the first part of this bug

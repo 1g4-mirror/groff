@@ -2009,6 +2009,8 @@ void environment::newline()
   }
   else if (centered_line_count > 0) {
     --centered_line_count;
+    if (0 == centered_line_count)
+      curdiv->modified_tag.excl(MTSM_CE);
     hunits x = target_text_length - width_total;
     if (x > H0)
       saved_indent += x/2;
@@ -2019,6 +2021,8 @@ void environment::newline()
   }
   else if (right_aligned_line_count > 0) {
     --right_aligned_line_count;
+    if (0 == right_aligned_line_count)
+      curdiv->modified_tag.excl(MTSM_RJ);
     hunits x = target_text_length - width_total;
     if (x > H0)
       saved_indent += x;
