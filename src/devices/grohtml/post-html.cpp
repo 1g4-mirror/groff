@@ -2618,6 +2618,8 @@ void html_printer::do_center (char *arg)
   if (0 /* nullptr */ == arg)
     return;
   next_center = atoi(arg);
+  if (next_center == end_center)
+    return;
   seen_center = true;
   do_check_center();
 }

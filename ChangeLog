@@ -1,5 +1,14 @@
 2026-12-16  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/devices/grohtml/post-html.cpp (html_printer::do_center):
+	Add similar guard as just done for `html_printer::do_right()`
+	even though it doesn't seem strictly necessary.  I see some
+	differences in how GNU troff handles `MTSM_CE` versus `MTSM_RJ`;
+	one via `construct_format_state()`, the other via
+	`construct_state()`.
+
+2026-12-16  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/devices/grohtml/post-html.cpp (html_printer::do_right):
 	Return early if an `.rj` tag directs the same amount of
 	forthcoming productive input lines to gather as were already
