@@ -166,6 +166,7 @@ groff_TESTS = \
   src/roff/groff/tests/logical-predicates-work.sh \
   src/roff/groff/tests/mso-request-works.sh \
   src/roff/groff/tests/msoquiet-request-works.sh \
+  src/roff/groff/tests/mtsm-ignores-line-length-inside-diversions.sh \
   src/roff/groff/tests/nested-conditional-blocks-work.sh \
   src/roff/groff/tests/ns-request-works.sh \
   src/roff/groff/tests/output-request-works.sh \

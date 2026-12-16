@@ -1,3 +1,11 @@
+2026-12-16  G. Branden Robinson <g.branden.robinson@gmail.com>
+
+	[groff]: Regression-test Savannah #69053 (1/2).
+
+	* src/roff/groff/tests/\
+	mtsm-ignores-line-length-inside-diversions.sh: New file; do it.
+	* src/roff/groff/groff.am: Update `groff_TESTS` to run test.
+
 2026-12-15  G. Branden Robinson <g.branden.robinson@gmail.com>
 
 	* src/roff/troff/env.cpp: Trivially refactor.
